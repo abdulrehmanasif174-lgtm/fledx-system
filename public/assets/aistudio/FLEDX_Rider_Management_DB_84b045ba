@@ -1,0 +1,16 @@
+Metric_Group,Metric_Name,Live_Value,Status_Indicator,Updated_At
+Riders,Total Riders,3,ACTIVE,2026-11-28 04:23:19
+Riders,Active (Approved) Riders,3,APPROVED,2026-11-28 04:23:19
+Riders,Pending Rider Approvals,0,PENDING,2026-11-28 04:23:19
+Bikes,Total Bikes,3,ACTIVE,2026-11-28 04:23:19
+Bikes,Available Bikes,1,AVAILABLE,2026-11-28 04:23:19
+Bikes,Assigned Bikes,2,ASSIGNED,2026-11-28 04:23:19
+Bikes,Parking Bikes,0,PARKING,2026-11-28 04:23:19
+Bikes,Maintenance Bikes,0,MAINTENANCE,2026-11-28 04:23:19
+Mulkiya,Valid Mulkiya (>30d),1,VALID,2026-11-28 04:23:19
+Mulkiya,Expiring Soon Mulkiya (<=30d),0,EXPIRING_SOON,2026-11-28 04:23:19
+Mulkiya,Urgent Mulkiya (<=7d),0,URGENT,2026-11-28 04:23:19
+Mulkiya,Expired Mulkiya,0,EXPIRED,2026-11-28 04:23:19
+Workflows,Pending Oil Change Requests,0,PENDING_ADMIN_APPROVAL,2026-11-28 04:23:19
+Workflows,Pending Parts Approval,0,PENDING_ADMIN_APPROVAL,2026-11-28 04:23:19
+Workflows,Pending Repair Requests,0,PENDING_ADMIN_APPROVAL,2026-11-28 04:23:19

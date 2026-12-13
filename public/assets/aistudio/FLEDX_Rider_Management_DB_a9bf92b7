@@ -1,0 +1,3 @@
+RiderID,FullName,Mobile,Project,BikeBrand,BikeOwner,WorkLocation,PINHash,Status,RegistrationDate,ApprovedBy,ApprovalDate,RejectionReason,LastLogin,CreatedAt,UpdatedAt
+FLD-1001,[DEMO] Ahmed Khan,971500001001,Noon Food,Honda 150,FLEDX Delivery Service,Abu Dhabi,[HASHED_SERVER_SIDE],APPROVED,2026-11-16 00:50:14,admin@fledx.ae,2026-11-16 00:50:14,,2026-11-16 00:57:47,2026-11-16 00:50:14,2026-11-16 00:57:47
+FLD-1002,[DEMO] Bilal Raza,971500001002,Keeta,Pulsar,Easy Lease,Dubai,[HASHED_SERVER_SIDE],PENDING,2026-11-16 00:50:14,,,,,2026-11-16 00:50:14,2026-11-16 00:50:14

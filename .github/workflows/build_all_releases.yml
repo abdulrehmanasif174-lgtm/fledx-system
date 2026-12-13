@@ -1,0 +1,95 @@
+name: Build FLEDX Multi-Platform Releases (4 Android APKs + Windows EXE)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build-android-apks:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - app_id: rider
+            app_name: FLEDX Rider App
+            package_id: com.fledx.rider
+            web_dir: rider
+            output_apk: FLEDX_Rider_App.apk
+            theme_color: "#16C5AC"
+          - app_id: mechanic
+            app_name: FLEDX Mechanic App
+            package_id: com.fledx.mechanic
+            web_dir: mechanic
+            output_apk: FLEDX_Mechanic_App.apk
+            theme_color: "#F59E0B"
+          - app_id: forms
+            app_name: FLEDX Fleet Forms App
+            package_id: com.fledx.forms
+            web_dir: forms
+            output_apk: FLEDX_Forms_App.apk
+            theme_color: "#818CF8"
+          - app_id: admin
+            app_name: FLEDX Admin Panel
+            package_id: com.fledx.admin
+            web_dir: admin
+            output_apk: FLEDX_Admin_Panel.apk
+            theme_color: "#38BDF8"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Configure Capacitor Android wrapper for ${{ matrix.app_name }}
+        run: |
+          mkdir -p build_android_${{ matrix.app_id }}/www
+          cat > build_android_${{ matrix.app_id }}/www/index.html << 'EOF'
+          <!doctype html>
+          <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+          <title>${{ matrix.app_name }}</title>
+          <meta http-equiv="refresh" content="0;url=https://ais-pre-ymgwtsbpjnsbjoccz72gxk-1008582889432.europe-west2.run.app/${{ matrix.web_dir }}/">
+          </head><body style="background:#091526;color:#fff;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh">
+          <div>Opening ${{ matrix.app_name }}...</div></body></html>
+          EOF
+          cd build_android_${{ matrix.app_id }}
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "${{ matrix.app_name }}" "${{ matrix.package_id }}" --web-dir=www
+          npx cap add android
+          cd android
+          ./gradlew assembleRelease
+
+      - name: Upload ${{ matrix.output_apk }} artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.output_apk }}
+          path: build_android_${{ matrix.app_id }}/android/app/build/outputs/apk/release/*.apk
+
+  build-windows-admin-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Electron dependencies and build Windows EXE
+        working-directory: electron
+        run: |
+          npm install
+          npm run dist:win
+
+      - name: Upload FLEDX_Admin_Panel_Setup.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FLEDX_Admin_Panel_Setup.exe
+          path: release/windows/FLEDX_Admin_Panel_Setup.exe

@@ -1,0 +1,29 @@
+{
+  "id": "/code/",
+  "name": "FLEDX Code Hub",
+  "short_name": "FLEDX Code",
+  "start_url": "/code/",
+  "scope": "/code/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#1e293b",
+  "icons": [
+    {
+      "src": "/code/icons/code-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/code/icons/code-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/code/icons/code-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

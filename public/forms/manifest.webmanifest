@@ -1,0 +1,33 @@
+{
+  "id": "/forms/",
+  "name": "FLEDX Fleet Forms",
+  "short_name": "FLEDX Forms",
+  "description": "FLEDX Fleet Operations Forms — Handover, Receiving, Add Bike & Inspections.",
+  "start_url": "/forms/",
+  "scope": "/forms/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFFFFF",
+  "theme_color": "#1E1B4B",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/forms/icons/forms-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/forms/icons/forms-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/forms/icons/forms-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

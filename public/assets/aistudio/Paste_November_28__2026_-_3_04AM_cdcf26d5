@@ -1,0 +1,1171 @@
+# FLEDX OPERATIONS SYSTEM — COMPLETE MASTER DEVELOPMENT PROMPT
+
+## 1. YOUR ROLE
+
+Act as a senior full-stack software architect, UI/UX designer, Flutter developer, web developer, Google Apps Script developer, Google Sheets database architect, and security engineer.
+
+Build a complete, functional, production-oriented **FLEDX Operations System**.
+
+Do not create only a visual demo or static prototype. Build the actual application structure, backend APIs, database integration, authentication, file uploads, permissions, workflows, validations, and reporting.
+
+If any external service credentials or configuration are missing, create the integration structure and clearly explain what must be configured. Never pretend that an integration is working when it has not been connected and tested.
+
+## 2. SYSTEM ARCHITECTURE
+
+The FLEDX system must contain FOUR SEPARATE APPLICATIONS:
+
+1. Rider App — Android and iOS.
+2. Admin Panel — Web application.
+3. Forms App — Separate web application.
+4. Oil Change Mechanic App — Separate web application with its own login.
+
+All four applications must connect to:
+
+- One shared Google Apps Script backend.
+- One central Google Sheets database.
+- One private Google Drive storage system.
+
+IMPORTANT:
+- Do not embed the Forms App inside the Rider App or Admin Panel.
+- Do not embed the Mechanic App inside the Rider App or Admin Panel.
+- Each application must have its own interface and authentication flow.
+- All applications must synchronize through the same central backend and database.
+- Implement proper role-based access control.
+- Never expose private Google Drive files or sensitive rider data publicly.
+
+Recommended technology:
+- Rider App: Flutter.
+- Admin Panel: React or another suitable modern web framework.
+- Forms App: React or another suitable web framework.
+- Mechanic App: React or another suitable web framework.
+- Backend: Google Apps Script Web App API.
+- Database: Google Sheets.
+- File storage: Google Drive.
+- Authentication: Secure account-based authentication with server-side role checks.
+
+If another technology is necessary, explain why before changing the architecture.
+
+## 3. RIDER APP
+
+Create a modern Android/iOS application.
+
+### Rider registration
+
+Include:
+- Rider ID (automatically generated).
+- Full name.
+- Mobile number.
+- Email (optional).
+- Password.
+- Project.
+- Work location.
+- Profile photo.
+- Registration date.
+- Account status.
+
+Profile photo options:
+- Take Photo using camera.
+- Upload from Gallery.
+
+Save profile photos in a private Google Drive folder named Rider_Profile_Photos.
+
+Save the Drive file ID/reference in the Riders sheet.
+
+### Rider dashboard
+
+Display:
+- Rider profile photo.
+- Rider name.
+- Rider ID.
+- Mobile number.
+- Project.
+- Work location.
+- Account status.
+- Currently assigned bike, if any.
+- Important notifications.
+- Pending requests.
+
+### Rider App sections
+
+1. Home
+2. My Profile
+3. My Bike
+4. My Documents
+5. Oil Change
+6. Parts / Repair Requests
+7. My Requests
+8. Notifications
+9. Live Chat / Support
+10. Language
+11. Logout
+
+Support English and Arabic, including proper Arabic RTL layout.
+
+### My Profile
+
+Allow riders to view their information and update permitted profile details.
+
+Allow profile photo changes through Camera or Gallery.
+
+After a photo update:
+- Upload the image to private Google Drive.
+- Update the rider's Drive file reference in Google Sheets.
+- Display the latest photo in the Rider App.
+- Display the latest photo in Admin Panel Rider Details.
+
+### My Bike
+
+Display the currently assigned bike only.
+
+Show:
+- Bike number.
+- Brand.
+- Model.
+- Registration number.
+- Bike owner.
+- Current bike status.
+- Mulkiya information, if available.
+
+IMPORTANT:
+- Only the currently assigned rider can view that bike's private Mulkiya document.
+- After a successful Receiving transaction, hide the bike assignment and Mulkiya from that rider.
+- After a successful Handover transaction, show the newly assigned bike and Mulkiya.
+- Never show another rider's bike or documents.
+
+## 4. FORMS APP — SEPARATE APPLICATION
+
+Create a separate Forms App with four tabs:
+
+1. Handover
+2. Receiving
+3. Add New Bike
+4. Bike Inspection / Maintenance
+
+All ordinary form fields must be optional.
+
+Do not block submission because optional fields are blank. Save blank fields as empty values or null.
+
+However, critical transaction rules must always be enforced by the backend.
+
+### Project dropdown
+
+Use these exact options:
+
+- NOON FOOD
+- KEETA
+- CAREEM
+- AMAZON
+- CAREFOUR
+- TALABAT
+- NOON MINUTES
+- LULU
+
+### A. HANDOVER FORM
+
+Fields:
+
+- Searchable Select Rider.
+- Search by Rider ID, name, mobile number, or bike number.
+- Rider profile photo.
+- Rider ID.
+- Rider name.
+- Mobile number.
+- Project.
+- Work location.
+- Current assigned bike number.
+- Bike brand.
+- Bike owner.
+- Select Available Bike.
+- Bike Brand.
+- Bike Owner.
+- Mulkiya Yes/No.
+- Helmet Yes/No.
+- Bike Photo.
+- Click Photo.
+- Upload Photo.
+- Handover Date.
+- Handover Time.
+- Remarks.
+- Submit Handover.
+
+Rider and bike information should automatically populate after selecting a rider.
+
+If a rider already has an active assigned bike, display:
+
+"RIDER ALREADY HAS A BIKE"
+
+Block the new Handover transaction.
+
+Only show registered and eligible available bikes in the bike selection list.
+
+On successful Handover:
+- Create an append-only Handover record.
+- Create or activate the Live_Assigned_Bikes record.
+- Update the bike status to ASSIGNED.
+- Save the exact handover date and time using UAE local time.
+- Update the Rider App.
+- Display the newly assigned bike and available Mulkiya to the rider.
+
+Enforce:
+- One active bike per rider.
+- One active rider per bike.
+- No duplicate active assignments.
+
+### B. RECEIVING FORM
+
+Fields:
+
+- Searchable Select Rider.
+- Search by Rider ID, name, mobile, or bike number.
+- Profile photo.
+- Rider ID.
+- Rider name.
+- Mobile.
+- Project.
+- Work location.
+- Assigned bike number.
+- Bike brand.
+- Bike owner.
+- Receiving date.
+- Receiving time.
+- Mulkiya Yes/No.
+- Helmet Yes/No.
+- Bike condition:
+  - Good
+  - Minor Damage
+  - Major Damage
+  - Not Working
+
+Optional Damage Checklist:
+- Front Body
+- Rear Body
+- Headlight
+- Indicator
+- Mirror
+- Seat
+- Tyre
+- Other
+
+Optional Missing Items Checklist:
+- Helmet
+- Bike Key
+- Mulkiya
+- Side Mirror
+- Tool Kit
+- Other
+
+Optional penalty:
+- Penalty toggle.
+- AED amount.
+- Reason.
+- Admin approval status.
+
+Penalties must never be automatically deducted. They require Admin approval.
+
+Next Bike Status:
+- Parking
+- Available
+- Maintenance
+
+If Parking is selected, show a mandatory Parking Location dropdown with these exact options:
+
+- HALA CARS
+- ABU DHABI
+- MADINA ZAYED
+- DUBAI
+- AL AIN
+
+If Available or Maintenance is selected, hide Parking Location.
+
+Additional fields:
+- Photos (optional).
+- Click Photo.
+- Upload Photo.
+- Remarks.
+- Submit Receiving.
+
+If rider has no assigned bike, display:
+
+"NO BIKE ASSIGNED"
+
+Block the Receiving transaction.
+
+On successful Receiving:
+- Create an append-only Receiving record.
+- Close the active bike assignment.
+- Update the bike status and location.
+- Hide the bike and Mulkiya from the rider's app.
+- Update all related records.
+
+### C. ADD NEW BIKE FORM
+
+Fields:
+- Bike ID (automatically generated).
+- Brand.
+- Model.
+- Registration number.
+- Chassis number.
+- Engine number.
+- Current KM.
+- Bike owner.
+- Location.
+- Status.
+- Mulkiya expiry date.
+- Mulkiya document upload.
+- Camera or gallery upload.
+
+Initial bike status:
+- Available
+- Parking
+- Maintenance
+
+Rules:
+- Prevent duplicate Bike IDs.
+- Prevent duplicate registration numbers.
+- A new bike must not automatically be assigned to a rider.
+- Refresh the Handover available-bike list after successful registration.
+
+### D. BIKE INSPECTION / MAINTENANCE FORM
+
+Allow selecting any registered bike.
+
+Automatically display bike information.
+
+Condition:
+- Good
+- Minor Damage
+- Major Damage
+- Maintenance Required
+
+Optional issue checklist:
+- Engine Issue
+- Tyre Issue
+- Brake Issue
+- Headlight/Indicator
+- Mirror Damage
+- Body Damage
+- Battery Issue
+- Other
+
+Additional fields:
+- Description.
+- Remarks.
+- Photos.
+- Camera.
+- Gallery upload.
+- Next Bike Status:
+  - Available
+  - Maintenance
+  - Parking
+
+Save every inspection in inspection history.
+
+Maintenance bikes must not appear in the available-bike Handover list until Admin inspects and marks them Available.
+
+## 5. ADMIN PANEL — SEPARATE WEB APPLICATION
+
+Create a professional Admin Panel with secure Admin login.
+
+### Admin navigation
+
+Include:
+
+1. Dashboard
+2. Rider Management
+3. Rider Profiles
+4. Bike Management
+5. Bike Search
+6. Bike Inspection History
+7. Maintenance Management
+8. Project Management
+9. Document Management
+10. Oil Change Management
+11. Parts Catalogue Management
+12. Parts / Repair Requests
+13. Penalty Approval
+14. Requests
+15. Notifications
+16. Live Chat / Support
+17. Reports
+18. Mechanic Accounts
+19. Admin Users
+20. Settings
+21. Activity Logs
+
+IMPORTANT:
+Handover and Receiving forms must NOT appear as operational forms in the Admin Panel.
+
+Handover and Receiving transactions must be performed only through the separate Forms App.
+
+Admin Panel may show Handover and Receiving records as read-only history, reports, and transaction details.
+
+### Dashboard
+
+All metrics must come from live Google Sheets data.
+
+Show:
+- Total Riders.
+- Active Riders.
+- Pending Riders.
+- Total Bikes.
+- Available Bikes.
+- Assigned Bikes.
+- Parking Bikes.
+- Maintenance Bikes.
+- Total Active Assignments.
+- Pending Oil Change Requests.
+- Pending Parts Requests.
+- Pending Penalty Approvals.
+
+Never hardcode dashboard metrics.
+
+### Rider Management
+
+Allow Admin to:
+- View riders.
+- Search riders.
+- Approve or reject registrations.
+- Activate or deactivate rider accounts.
+- View rider details.
+- View profile photos.
+- View assigned bike.
+- View documents.
+- View requests.
+- View history.
+
+### Rider profile details
+
+Display:
+- Profile photo prominently.
+- Rider ID.
+- Full name.
+- Mobile.
+- Email.
+- Project.
+- Work location.
+- Account status.
+- Registration date.
+- Assigned bike.
+- Bike brand.
+- Registration number.
+- Mulkiya.
+- Handover history.
+- Receiving history.
+- Documents.
+- Oil change history.
+- Parts / repair requests.
+- Penalties.
+- Notifications.
+
+### Bike Management
+
+Allow Admin to:
+- View all bikes.
+- Search by Bike ID, registration, brand, or status.
+- View bike details.
+- Update permitted bike details.
+- Change status.
+- View current assignment.
+- View Mulkiya.
+- View inspection history.
+- View maintenance history.
+- View bike photos.
+
+## 6. PARTS CATALOGUE MANAGEMENT — ADMIN CONTROL
+
+Create a dedicated Admin section named:
+
+"Parts Catalogue Management"
+
+Admin must be able to:
+
+- Add new parts.
+- Edit part names.
+- Set official prices in AED.
+- Update official prices.
+- Select part categories.
+- Activate or deactivate parts.
+- View current prices.
+- View previous prices.
+- View price change history.
+- Search and filter parts.
+- Set descriptions and optional part codes.
+
+Suggested part catalogue fields:
+
+- Part_ID
+- Part_Name
+- Category
+- Description
+- Unit_Price_AED
+- Active_Status
+- Created_By
+- Created_At
+- Updated_By
+- Updated_At
+
+Only authorized Admin users can modify official parts and prices.
+
+Mechanics and riders must not directly edit official catalogue prices.
+
+Every price update must be recorded in a price history table.
+
+Old invoices must retain their original price snapshots even if the official price changes later.
+
+## 7. RIDER APP — PARTS / REPAIR REQUEST SYSTEM
+
+Add a separate Rider App section:
+
+"Parts / Repair Requests"
+
+The rider must be able to:
+
+- View the official approved parts list.
+- Search parts.
+- Select a part they want changed.
+- Describe the problem.
+- Add an optional photo.
+- Submit a request to Admin.
+- View request status and history.
+
+### Add New Part Request
+
+If a required part does not exist in the official catalogue, allow the rider to select:
+
+"Add New Part Request"
+
+Fields:
+- Proposed part name.
+- Category, if known.
+- Problem description.
+- Optional photo.
+- Bike details (automatically populated).
+- Submission date and time.
+
+The rider must not be able to set or change the official price.
+
+### Mandatory Admin approval workflow
+
+This rule is compulsory:
+
+1. Rider submits a new part request.
+2. Save it with status PENDING_ADMIN_APPROVAL.
+3. Display it in Admin Panel under Pending Parts Approval.
+4. Admin reviews the proposed part and details.
+5. Admin can Approve or Reject.
+6. Rejection requires a reason.
+7. When approving, Admin sets the official part name, category, and AED price.
+8. Only after Admin approval, add the part to the official Parts Catalogue.
+9. The newly approved part automatically becomes available in the Mechanic App and Rider App.
+10. Notify the rider of the decision.
+
+A rider-proposed part must NEVER automatically enter the official catalogue.
+
+Suggested statuses:
+- PENDING_ADMIN_APPROVAL
+- APPROVED
+- REJECTED
+
+Maintain full request history and audit logs.
+
+## 8. OIL CHANGE REQUEST WORKFLOW
+
+The old automatic KM threshold and penalty workflow must not be used unless explicitly enabled by Admin.
+
+Use this new approval-based workflow.
+
+### Rider App — Oil Change
+
+When rider opens Oil Change, display:
+- Rider details.
+- Currently assigned bike.
+- Last approved oil change KM.
+- Current KM input.
+- Submit Request button.
+
+Validate:
+- KM must be numeric.
+- Current KM must not be lower than the last approved service KM.
+- Rider can only submit for their currently assigned bike.
+
+On submission:
+- Generate a unique Request ID.
+- Save request in Google Sheets.
+- Set status PENDING_ADMIN_APPROVAL.
+- Save timestamp.
+- Notify Admin.
+
+Rider must see only their own requests.
+
+### Admin Panel — Oil Change Management
+
+Show:
+- Request ID.
+- Rider.
+- Bike.
+- Submitted current KM.
+- Last approved KM.
+- KM difference.
+- Request date/time.
+
+Admin can:
+- Approve.
+- Reject.
+- Assign a specific mechanic.
+
+Reject requires a reason.
+
+On approval:
+- Set status APPROVED_WAITING_MECHANIC.
+- Assign mechanic.
+- Notify rider and mechanic.
+
+On rejection:
+- Set status REJECTED.
+- Save reason.
+- Notify rider.
+
+## 9. SEPARATE OIL CHANGE MECHANIC APP
+
+Create a completely separate web application.
+
+Do not embed it in Rider App or Admin Panel.
+
+Use separate Mechanic login.
+
+### Mechanic accounts
+
+Admin can:
+- Create mechanic accounts.
+- Generate unique Mechanic IDs.
+- Set login credentials.
+- Assign role OIL_CHANGE_MECHANIC.
+- Activate accounts.
+- Deactivate accounts.
+- Reset accounts.
+
+Mechanics can only access jobs assigned to their own Mechanic ID.
+
+### Mechanic dashboard
+
+Show:
+- New Assigned Jobs.
+- Accepted Jobs.
+- Jobs In Progress.
+- Completed Jobs.
+- Returned Jobs.
+
+Mechanic actions:
+- Accept Job.
+- Start Service.
+- Complete Service.
+
+### Service completion form
+
+Fields:
+- Request ID.
+- Rider details.
+- Bike details.
+- Actual service KM.
+- Service date.
+- Oil type / grade.
+- Oil quantity, if available.
+- Parts used.
+- Labour charge.
+- Additional charges.
+- Discount, if authorized.
+- Remarks.
+- Invoice / receipt upload.
+
+On mechanic completion:
+Set status COMPLETED_PENDING_ADMIN_VERIFICATION.
+
+### Admin final verification
+
+Admin can:
+- Approve Completion.
+- Reject Completion.
+
+Rejection requires a reason and returns the job for correction.
+
+Only after final Admin approval:
+- Set status COMPLETED.
+- Update last approved oil change KM using verified actual service KM.
+- Save final service details.
+- Make approved invoice available to the rider.
+
+Before final approval, never update the last approved KM.
+
+Mechanic must not:
+- Approve rider requests.
+- Assign bikes.
+- Change rider account status.
+- Approve penalties.
+- Approve their own completion.
+- Change last approved oil change KM.
+
+## 10. MECHANIC APP — PARTS LIST AND PRICE CALCULATION
+
+The Mechanic App must show the official Admin-managed Parts Catalogue.
+
+Mechanic can:
+- Search parts.
+- Select parts.
+- Enter quantity.
+- View official unit price.
+- View automatic line totals.
+- View parts total.
+- Enter labour charge.
+- Enter permitted additional charges.
+- Enter permitted discount.
+- View final total in AED.
+
+Calculation:
+
+Line Total = Quantity × Official Unit Price
+
+Parts Total = Sum of All Line Totals
+
+Final Total = Parts Total + Labour Charge + Additional Charges - Discount
+
+Mechanic cannot modify official catalogue prices.
+
+### Unlisted part
+
+If mechanic needs a part that is not in the official catalogue:
+- Submit an Other Part Request.
+- Enter proposed name.
+- Enter quantity.
+- Enter proposed price, if required.
+- Explain why it is needed.
+
+Admin must approve the unlisted part and its price before it is treated as an approved catalogue item or approved bill item.
+
+### Itemized invoice
+
+Generate an itemized invoice containing:
+- Invoice number.
+- Request ID.
+- Rider name and ID.
+- Bike number.
+- Service date.
+- Service KM.
+- Part names.
+- Quantities.
+- Official unit prices.
+- Line totals.
+- Labour charge.
+- Additional charges.
+- Discount.
+- Grand total AED.
+- Mechanic details.
+
+Save invoice PDF or image in private Google Drive.
+
+Save Drive file ID/reference in Google Sheets.
+
+Store price snapshots in Oil_Change_Part_Usage so historical invoices never change when catalogue prices are updated.
+
+Admin must verify the mechanic's bill before final approval.
+
+Rider can view the final approved invoice in the Rider App.
+
+Do not automatically deduct any amount from a rider.
+
+## 11. REQUEST STATUS AND NOTIFICATIONS
+
+Create notifications for:
+- Rider registration.
+- Registration approval/rejection.
+- Handover.
+- Receiving.
+- Oil change request.
+- Oil change approval/rejection.
+- Mechanic assignment.
+- Service started.
+- Service completed.
+- Admin final verification.
+- Parts request.
+- New part approval/rejection.
+- Repair request updates.
+- Penalty approval/rejection.
+
+Display notification history.
+
+Implement read/unread status.
+
+## 12. PENALTY APPROVAL
+
+Penalties must always require Admin approval.
+
+The system must:
+- Save proposed penalty.
+- Save reason.
+- Show supporting evidence.
+- Allow Admin to approve or reject.
+- Save approval history.
+- Notify rider.
+
+Never automatically deduct money from a rider.
+
+## 13. LIVE CHAT / SUPPORT
+
+Create a support messaging system.
+
+Rider can:
+- Send messages.
+- Send optional photos.
+- View replies.
+- View message history.
+
+Admin/support can:
+- View rider conversations.
+- Reply.
+- Mark conversations resolved.
+- View timestamps.
+
+Enforce that riders can only access their own conversations.
+
+## 14. GOOGLE SHEETS DATABASE
+
+Use one central Google Spreadsheet.
+
+Create these sheets:
+
+1. Riders
+2. Bikes
+3. Handover
+4. Receiving
+5. Live_Assigned_Bikes
+6. Documents
+7. Bike_Inspections
+8. Maintenance_History
+9. Projects
+10. Bike_Brands
+11. Bike_Owners
+12. Work_Locations
+13. Penalty_Records
+14. Oil_Change
+15. Requests
+16. Notifications
+17. Chat_Messages
+18. Admin_Users
+19. Settings
+20. Activity_Logs
+21. Mechanics
+22. Mechanic_Assignments
+23. Oil_Change_Parts
+24. Oil_Change_Part_Usage
+25. Parts_Price_History
+26. Rider_Part_Requests
+27. Repair_Requests
+28. Other_Part_Requests
+29. Oil_Change_Invoices
+
+Define a consistent schema for each sheet.
+
+Use unique IDs for records.
+
+Never rely only on row numbers as record identifiers.
+
+Use timestamps and created/updated metadata.
+
+Protect against duplicate records and concurrent submissions.
+
+Handover and Receiving history must be append-only. Do not overwrite old transaction records.
+
+## 15. GOOGLE DRIVE STORAGE
+
+Create private folders:
+
+- Rider_Profile_Photos
+- Bike_Photos
+- Mulkiya_Documents
+- Inspection_Photos
+- Receiving_Photos
+- Handover_Photos
+- Other_Documents
+- Oil_Change_Invoices
+- Parts_Request_Photos
+- Repair_Request_Photos
+
+Do not store image binary data in Google Sheets.
+
+Store Drive file IDs and secure references in Sheets.
+
+Use appropriate access controls for every document.
+
+## 16. GOOGLE APPS SCRIPT BACKEND
+
+Build organized Apps Script services and APIs for:
+
+- Authentication.
+- Session validation.
+- Rider registration.
+- Rider approval.
+- Rider profile update.
+- Profile photo upload.
+- Bike registration.
+- Bike search.
+- Handover.
+- Receiving.
+- Live assignment.
+- Inspection.
+- Maintenance.
+- Document upload.
+- Mulkiya access.
+- Oil change requests.
+- Mechanic assignment.
+- Mechanic job updates.
+- Parts catalogue.
+- Parts price updates.
+- Price history.
+- Rider part requests.
+- Admin part approval.
+- Repair requests.
+- Invoice generation.
+- Invoice upload.
+- Penalty approval.
+- Notifications.
+- Live chat.
+- Reports.
+- Activity logs.
+
+Use a clear API response format with:
+- success
+- message
+- data
+- error code
+
+Validate all incoming data on the server.
+
+Never trust client-side role checks alone.
+
+Use LockService or an equivalent transaction-protection approach for operations such as Handover, Receiving, and unique ID generation.
+
+## 17. SECURITY REQUIREMENTS
+
+Implement:
+- Secure authentication.
+- Role-based authorization.
+- Server-side permission checks.
+- Session expiration and renewal.
+- Input validation.
+- Duplicate prevention.
+- Audit logs.
+- Private Drive access.
+- Secure file upload validation.
+- Error handling.
+- Protection against unauthorized record access.
+- Protection against concurrent bike assignment.
+- Protection against price tampering.
+
+Never expose OAuth access tokens, refresh tokens, private credentials, or secret configuration values in frontend code.
+
+Do not use public access to private rider files as a shortcut for authentication problems.
+
+Do not store plain-text passwords.
+
+Use a secure password hashing/authentication strategy appropriate to the selected architecture.
+
+## 18. UAE TIME AND CURRENCY
+
+Use:
+- Time zone: Asia/Dubai.
+- Currency: AED.
+- Display dates and times consistently.
+- Store timestamps in a consistent format and display UAE local time.
+
+## 19. UI / UX DESIGN
+
+Create a modern, professional, responsive FLEDX design.
+
+Use:
+- Clean dashboard layouts.
+- Professional cards.
+- Clear navigation.
+- Search and filtering.
+- Responsive tables.
+- Mobile-friendly forms.
+- Confirmation dialogs for critical actions.
+- Loading states.
+- Empty states.
+- Success and error messages.
+- Accessible input labels.
+
+Use a consistent design system across all four applications while keeping each app separate.
+
+Do not use fake buttons that do nothing.
+
+Every visible action must have a real implemented behavior or be clearly marked as not yet implemented.
+
+## 20. REPORTS
+
+Admin reports should include:
+- Rider report.
+- Bike report.
+- Handover history.
+- Receiving history.
+- Current assignments.
+- Maintenance report.
+- Inspection report.
+- Oil change report.
+- Mechanic performance.
+- Parts usage.
+- Parts cost.
+- Repair requests.
+- Penalty report.
+- Project-wise reports.
+
+Support date filters and CSV export where appropriate.
+
+## 21. TESTING AND ACCEPTANCE CRITERIA
+
+Do not declare the system complete until these tests pass.
+
+### Rider and bike tests
+1. Register a rider.
+2. Approve rider.
+3. Register a bike.
+4. Handover bike to rider.
+5. Verify bike appears in Rider App.
+6. Attempt second Handover to same rider and verify it is blocked.
+7. Attempt assigning same bike to another rider and verify it is blocked.
+8. Receive bike.
+9. Verify bike disappears from Rider App.
+10. Verify Mulkiya is no longer visible to the previous rider.
+
+### Forms tests
+1. Submit optional fields blank.
+2. Verify valid transaction still saves.
+3. Verify invalid rider/bike associations are blocked.
+4. Verify Parking requires a valid Parking Location.
+5. Verify Available and Maintenance hide Parking Location.
+
+### Parts tests
+1. Admin adds a new part and price.
+2. Mechanic sees the official part.
+3. Mechanic cannot edit its price.
+4. Rider requests a new part.
+5. Verify it enters Pending Parts Approval.
+6. Verify it does not appear in the official catalogue before approval.
+7. Admin rejects a request and provides a reason.
+8. Admin approves another request and sets the official price.
+9. Verify approved part appears in Rider App and Mechanic App.
+10. Admin updates the price.
+11. Verify old invoices retain the original price.
+
+### Oil change tests
+1. Rider submits an oil change request.
+2. Admin approves and assigns a mechanic.
+3. Only assigned mechanic can access the job.
+4. Mechanic accepts and starts service.
+5. Mechanic submits service completion and invoice.
+6. Verify status is COMPLETED_PENDING_ADMIN_VERIFICATION.
+7. Verify last approved KM has not changed yet.
+8. Admin approves completion.
+9. Verify status becomes COMPLETED.
+10. Verify last approved KM updates to verified actual service KM.
+11. Rider can view the approved invoice.
+
+### Security tests
+1. Rider cannot view another rider's data.
+2. Mechanic cannot access unassigned jobs.
+3. Mechanic cannot approve their own service.
+4. Rider cannot change official part prices.
+5. Mechanic cannot change official part prices.
+6. Unauthorized Admin actions are blocked.
+7. Private Drive files are not publicly accessible.
+
+## 22. DEVELOPMENT PHASES
+
+Build in this order:
+
+PHASE 1:
+Project architecture, repository structure, database schema, Apps Script backend foundation, authentication and role permissions.
+
+PHASE 2:
+Rider App registration, profile, dashboard, My Bike and documents.
+
+PHASE 3:
+Forms App — Handover, Receiving, Add New Bike, Inspection/Maintenance.
+
+PHASE 4:
+Admin Panel — dashboard, riders, bikes, records, settings and reports.
+
+PHASE 5:
+Separate Mechanic App, mechanic accounts and job assignments.
+
+PHASE 6:
+Oil change workflow, service completion, Admin verification and invoices.
+
+PHASE 7:
+Parts Catalogue, Admin price management, Rider new-part requests, Admin approval, Mechanic parts usage and invoice calculations.
+
+PHASE 8:
+Notifications, live chat, security hardening, testing and deployment documentation.
+
+Do not skip phases or replace backend functionality with hardcoded sample data.
+
+## 23. DELIVERABLES
+
+Provide:
+
+1. Complete Rider App source code.
+2. Complete Admin Panel source code.
+3. Complete Forms App source code.
+4. Complete separate Mechanic App source code.
+5. Complete Google Apps Script backend source code.
+6. Google Sheets database setup script.
+7. Google Drive folder setup script.
+8. API documentation.
+9. Database schema documentation.
+10. Setup instructions.
+11. Deployment instructions.
+12. Testing checklist.
+13. Environment/configuration template.
+14. Android build instructions.
+15. iOS build instructions.
+16. Web deployment instructions.
+
+Organize the repository:
+
+FLEDX-Operations/
+- rider-app/
+- admin-panel/
+- forms-app/
+- mechanic-app/
+- backend/
+- database/
+- docs/
+
+## 24. IMPORTANT FINAL INSTRUCTIONS
+
+- Build actual functional modules, not just screenshots.
+- Do not use hardcoded dashboard data in the final connected system.
+- Do not fake successful API responses.
+- Do not pretend Google Sheets or Drive is connected until tested.
+- Do not expose private data.
+- Do not combine the four separate applications.
+- Do not remove any specified workflow.
+- Keep Handover and Receiving operations in Forms App only.
+- Keep the Mechanic App separate.
+- Keep all official parts and prices under Admin control.
+- Rider-submitted new parts must require Admin approval before entering the official catalogue.
+- Keep all old invoice price snapshots unchanged.
+- Keep penalties approval-based.
+- Keep oil change final approval under Admin control.
+- Explain every required Google configuration and deployment step.
+- If a feature cannot be completed due to missing credentials or external permissions, state the exact reason and provide the next implementation step.
+
+Start by presenting the architecture, folder structure, database schema, and implementation plan. Then begin Phase 1 and continue building the actual code.
+
+At the end of each phase, provide:
+- Files created.
+- Features completed.
+- Features not completed.
+- Tests performed.
+- Configuration still required.
+- Exact next steps.
+
+The goal is a fully integrated FLEDX Operations System with four separate applications and one secure shared backend/database.

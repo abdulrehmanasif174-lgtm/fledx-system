@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bgOilMech" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B2233"/>
+      <stop offset="100%" stop-color="#133B4D"/>
+    </linearGradient>
+    <linearGradient id="dropGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bgOilMech)"/>
+  <rect x="18" y="18" width="476" height="476" rx="98" fill="none" stroke="#16C5AC" stroke-width="14"/>
+  <!-- Oil Drop + Wrench Badge -->
+  <path d="M256 76 C256 76 190 156 190 202 C190 238 220 268 256 268 C292 268 322 238 322 202 C322 156 256 76 256 76 Z" fill="url(#dropGrad)"/>
+  <path d="M236 196 C236 182 246 162 254 150 C250 176 254 198 264 214" fill="none" stroke="#FFFBEB" stroke-width="10" stroke-linecap="round" opacity="0.85"/>
+  <!-- Crossed Wrench Bar -->
+  <path d="M168 242 L344 134" stroke="#16C5AC" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="168" cy="242" r="16" fill="#FFFFFF"/>
+  <circle cx="344" cy="134" r="18" fill="#16C5AC"/>
+  <text x="256" y="352" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="80" letter-spacing="4" fill="#FFFFFF">FLEDX</text>
+  <rect x="92" y="376" width="328" height="62" rx="31" fill="#16C5AC"/>
+  <text x="256" y="420" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="32" letter-spacing="2" fill="#0B2233">OIL MECHANIC</text>
+</svg>

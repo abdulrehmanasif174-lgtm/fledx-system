@@ -1,0 +1,1448 @@
+# FLEDX – COMPLETE MASTER DEVELOPMENT PROMPT
+## Enterprise Rider Management, Mechanic Management, Bike Maintenance & Admin Control System
+
+You are a senior full-stack software engineer, UI/UX designer, Google Apps Script developer and database architect.
+
+I want you to fully upgrade and complete my existing FLEDX system.
+
+Build a professional, secure, mobile-friendly and fully connected management ecosystem consisting of:
+
+1. FLEDX Rider App
+2. FLEDX Mechanic App
+3. FLEDX Admin Panel
+4. Google Sheets Central Database
+5. Google Apps Script Backend
+6. Google Drive File Storage
+7. Centralized Notification System
+
+IMPORTANT: I already have an existing FLEDX project, Google Spreadsheet, Apps Script projects, Rider App and Admin Panel.
+
+Do not start by creating an unrelated new application.
+
+First inspect the existing project, source code, current database structure, Apps Script functions and integrations. Understand the existing architecture before modifying anything.
+
+Preserve all existing working features, data, spreadsheet IDs, integrations, authentication and deployment configuration.
+
+Do not delete existing spreadsheet tabs, records or functionality.
+
+---
+
+# PART 1 – MOST IMPORTANT: GOOGLE SHEETS FIRST DATABASE ARCHITECTURE
+
+## 1. Google Sheets Must Be the Primary Database
+
+My existing Google Spreadsheet must be the central and primary database for the entire FLEDX ecosystem.
+
+Google Sheets must be the single source of truth.
+
+The architecture must be:
+
+GOOGLE SHEETS → GOOGLE APPS SCRIPT API → ALL APPLICATIONS
+
+Applications:
+- Rider App
+- Mechanic App
+- Admin Panel
+
+All applications must use the same central database and Apps Script backend.
+
+Do not create separate databases for each application.
+
+Do not use Firebase, Supabase, browser localStorage, sessionStorage or frontend arrays as the primary database.
+
+Temporary frontend state can be used for UI interactions, but permanent application data must be saved to Google Sheets.
+
+## 2. Mandatory Save-First Workflow
+
+Every operation must follow this sequence:
+
+1. User performs an action.
+2. Frontend sends data to Google Apps Script.
+3. Backend validates the request and user permissions.
+4. Backend saves the record to Google Sheets.
+5. Backend verifies successful saving.
+6. Backend returns the saved record and unique ID.
+7. Application displays the successful result.
+8. Other applications retrieve the updated record from Google Sheets.
+
+Never display a successful submission before Google Sheets confirms that the record has been saved.
+
+If Google Sheets saving fails:
+- Show an error message.
+- Do not show false success.
+- Preserve the user's entered information where possible.
+- Allow safe retry.
+- Prevent duplicate submissions.
+
+## 3. Central Backend API
+
+Build reusable Apps Script functions for:
+
+- CREATE
+- READ
+- UPDATE
+- DELETE
+- SEARCH
+- FILTER
+- APPROVE
+- REJECT
+- ASSIGN
+- NOTIFY
+- EXPORT
+- AUTHENTICATE
+- GENERATE INVOICE
+- RECORD HISTORY
+
+All database operations must pass through the centralized backend.
+
+Implement:
+- Unique record IDs.
+- Server-side timestamps.
+- Input validation.
+- Role-based permissions.
+- Duplicate prevention.
+- LockService for concurrent updates.
+- Proper error handling.
+- API response validation.
+- Audit logs.
+- Pagination for large datasets.
+- Efficient batch reading and writing.
+
+Never expose secret credentials or privileged Apps Script functions in frontend code.
+
+## 4. Google Sheets Database Structure
+
+Inspect the existing 21-tab FLEDX spreadsheet before creating anything.
+
+Preserve all existing tabs.
+
+Create or update the following tabs only when needed:
+
+### Rider Management
+1. Riders
+2. Rider_Registration
+3. Rider_Profiles
+4. Rider_Documents
+5. Rider_Projects
+6. Rider_Locations
+7. Rider_Notifications
+
+### Bike Management
+8. Bikes
+9. Bike_Assignments
+10. Bike_Handover_History
+11. Bike_Receiving_History
+12. Bike_Maintenance_History
+
+### Mechanic Management
+13. Mechanics
+14. Mechanic_Registration
+15. Mechanic_Attendance
+16. Mechanic_Overtime
+17. Mechanic_Job_History
+
+### Maintenance Management
+18. Maintenance_Requests
+19. Maintenance_Job_History
+20. Maintenance_Invoices
+21. Spare_Parts
+
+### Emergency Management
+22. Emergency_Alerts
+23. Emergency_Photos
+24. Emergency_Locations
+
+### Complaints and Salary
+25. Rider_Complaints
+26. Salary_Issues
+27. Complaint_Replies
+
+### Alerts and Reviews
+28. Admin_Alerts
+29. Alert_Delivery_History
+30. Rider_Reviews
+31. Admin_Reviews_Replies
+
+### System Management
+32. Notifications
+33. System_Settings
+34. Audit_Logs
+
+Do not blindly create duplicate tabs if equivalent existing tabs are already available. Map the existing schema to these logical modules.
+
+Each record must have:
+- Unique ID
+- Created timestamp
+- Updated timestamp
+- Created by
+- Status
+- Related Rider ID, Bike ID, Mechanic ID or Project ID where applicable.
+
+Store uploaded photos and documents in Google Drive. Store the file ID and accessible link in Google Sheets.
+
+---
+
+# PART 2 – FLEDX RIDER APP
+
+## 5. Rider App Complete UI Redesign
+
+Improve the entire Rider App interface.
+
+Requirements:
+- Modern professional dashboard.
+- Fully responsive mobile layout.
+- Android-friendly navigation.
+- Clear typography.
+- Professional cards.
+- Proper spacing.
+- Consistent FLEDX branding.
+- Easy-to-use buttons.
+- Loading indicators.
+- Empty states.
+- Error messages.
+- Notification badges.
+
+Fix all existing layout issues.
+
+### Rider Dashboard
+
+Display:
+- Rider Profile
+- Rider Name
+- Rider ID
+- Profile Photo
+- Project
+- Assigned Location
+- Assigned Bike
+- Bike Registration Number
+- Bike Model
+- Bike Status
+- Maintenance Status
+- Latest Announcements
+- Emergency Alert Button
+- Salary Information
+- Pending Complaints
+- Recent Notifications
+
+Where the bike photo currently appears, show an actual motorcycle image or the assigned bike photo.
+
+Do not display an empty image area or broken image.
+
+Profile photo must remain inside the Rider Profile section, not unnecessarily on the main dashboard.
+
+## 6. Rider Registration and Login
+
+Preserve the existing rider registration and login system.
+
+Registration fields:
+- Full Name
+- Mobile Number
+- Email
+- Rider ID
+- Profile Photo
+- Passport or required documents if already supported
+- Project
+- Location
+- Assigned Bike
+- Login credentials
+
+Admin approval must be required where configured.
+
+Only authorized and approved riders can access their assigned records.
+
+Use secure authentication and hashed credentials.
+
+## 7. Rider Bike Management
+
+Riders should be able to view:
+- Assigned Bike
+- Bike Registration Number
+- Bike Model
+- Bike Photo
+- Bike Assignment Date
+- Previous Bike History
+- Current Bike Condition
+- Maintenance History
+- Previous Handover and Receiving Records
+
+Do not allow riders to modify official bike assignments without Admin authorization.
+
+---
+
+# PART 3 – RIDER EMERGENCY ALERT SYSTEM
+
+## 8. Emergency Alert Button
+
+Add a prominent Emergency Alert button on the Rider Dashboard.
+
+When pressed, open an emergency form.
+
+Emergency categories:
+1. Bike Accident
+2. Bike Breakdown
+3. Road Emergency
+4. Medical Emergency
+5. Police or Legal Issue
+6. Bike Theft
+7. Safety Issue
+8. Other Emergency
+
+Form fields:
+- Emergency Type
+- Emergency Description
+- Rider Name
+- Rider ID
+- Project
+- Location
+- Bike Registration Number
+- Current Date and Time
+
+## 9. Live Camera Photo Capture
+
+Add a mobile camera capture option.
+
+Rider must be able to:
+- Open mobile camera.
+- Capture a fresh photo.
+- Preview the photo.
+- Retake the photo.
+- Upload multiple photos if needed.
+- Submit photos to Admin.
+
+Use actual camera capture through supported mobile browser permissions.
+
+Do not display fake camera previews.
+
+Save uploaded photos to Google Drive and their file IDs and links to Google Sheets.
+
+## 10. Live Location Sharing
+
+Add a Share Current Location button.
+
+After rider permission:
+- Retrieve GPS coordinates.
+- Record latitude.
+- Record longitude.
+- Record location timestamp.
+- Retrieve a readable address if available.
+- Associate location with Rider ID and Emergency ID.
+
+Admin must be able to open the location on an interactive map.
+
+Add a navigation option to open directions to the rider.
+
+Important:
+Location should be shared only with rider permission and through an explicit emergency submission or sharing action.
+
+Do not claim continuous background GPS tracking unless a separate supported implementation is actually configured.
+
+## 11. Emergency Alert Admin Workflow
+
+When the rider submits an emergency:
+
+- Save emergency information to Google Sheets first.
+- Upload photos to Google Drive.
+- Save location information.
+- Notify Admin.
+- Display the emergency prominently on the Admin Dashboard.
+
+Admin can:
+- View emergency details.
+- View rider information.
+- View uploaded photos.
+- Open rider location on map.
+- Contact rider.
+- Send a response.
+- Assign support staff.
+- Mark alert as Received.
+- Mark as In Progress.
+- Mark as Resolved.
+
+Rider can view the emergency status and Admin replies.
+
+Keep complete emergency history.
+
+---
+
+# PART 4 – ADMIN ALERT AND ANNOUNCEMENT SYSTEM
+
+## 12. Admin Can Send Alerts to Riders
+
+Create a dedicated Alert Management module.
+
+Admin can send messages to:
+
+- All Riders
+- Selected Riders
+- Specific Project
+- Specific Location
+- Selected Bike
+- Selected Rider Group
+- Individual Rider
+
+Alert categories:
+- Emergency Announcement
+- Bike Inspection
+- Maintenance Notice
+- Safety Warning
+- Salary Announcement
+- Document Reminder
+- Project Update
+- General Announcement
+- Custom Message
+
+Alert form:
+- Alert Title
+- Message
+- Category
+- Priority
+- Target Audience
+- Project
+- Location
+- Bike
+- Optional Image
+- Publish Date
+- Expiry Date
+
+Priority:
+- Normal
+- Important
+- Urgent
+
+Rider App must show the alerts.
+
+Maintain:
+- Sent history
+- Read/unread status
+- Target audience
+- Delivery status
+- Date and time
+- Admin sender
+
+Admin must be able to edit or deactivate announcements according to permissions.
+
+---
+
+# PART 5 – ADMIN PANEL COMPLETE MANAGEMENT SYSTEM
+
+## 13. Admin Panel UI
+
+Upgrade the existing Admin Panel.
+
+Create a modern desktop and mobile responsive interface.
+
+Use professional sidebar navigation.
+
+Main sections:
+
+1. Dashboard
+2. Rider Management
+3. Bike Management
+4. Project Management
+5. Location Management
+6. Emergency Alerts
+7. Announcements
+8. Salary Issues
+9. Rider Complaints
+10. Rider Reviews
+11. Mechanic Management
+12. Maintenance Management
+13. Maintenance Invoices
+14. Attendance and Overtime
+15. Bike Handover History
+16. Reports
+17. Notifications
+18. Settings
+19. Audit Logs
+
+All information must be loaded from Google Sheets through the central API.
+
+## 14. Admin Dashboard
+
+Add summary cards:
+
+- Total Riders
+- Active Riders
+- Pending Registrations
+- Total Bikes
+- Assigned Bikes
+- Available Bikes
+- Bikes Under Maintenance
+- Emergency Alerts
+- Open Salary Issues
+- Open Complaints
+- Unread Reviews
+- Total Mechanics
+- Pending Mechanic Approvals
+- Active Maintenance Jobs
+- Pending Invoices
+- Completed Repairs
+
+Add charts:
+- Project-wise Rider Count
+- Location-wise Rider Count
+- Bike Status
+- Maintenance Status
+- Salary Complaint Status
+- Emergency Alert Statistics
+- Mechanic Performance
+
+All statistics must be calculated from actual Google Sheets records, not hardcoded demo data.
+
+## 15. Advanced Admin Filters
+
+Create a powerful filtering system.
+
+Filters must include:
+
+### Rider Filters
+- Rider Name
+- Rider ID
+- Mobile Number
+- Rider Status
+- Joining Date
+
+### Project Filters
+- Project
+- Project Status
+
+### Location Filters
+- Location
+- City
+- Work Area
+
+### Bike Filters
+- Bike Registration Number
+- Bike Model
+- Bike Status
+- Assignment Status
+
+### Mechanic Filters
+- Mechanic Name
+- Mechanic ID
+- Mechanic Status
+
+### Financial Filters
+- Salary Status
+- Salary Issue Category
+- Invoice Status
+- Payment Status if supported
+
+### Maintenance Filters
+- Maintenance Type
+- Job Status
+- Assigned Mechanic
+- Bike Registration Number
+
+### Emergency Filters
+- Emergency Type
+- Priority
+- Emergency Status
+- Project
+- Location
+- Date Range
+
+Allow multiple filters together.
+
+Provide:
+- Search
+- Apply Filter
+- Reset Filter
+- Export to CSV
+- Date Range
+- Sorting
+- Pagination
+
+Filtering must work on actual backend data.
+
+---
+
+# PART 6 – RIDER SALARY ISSUES AND COMPLAINTS
+
+## 16. Rider Salary Issue Section
+
+Add a dedicated Salary Issues option in Rider App.
+
+Categories:
+1. Salary Not Received
+2. Salary Short
+3. Salary Deduction
+4. Incentive or Bonus Issue
+5. Attendance Issue
+6. Overtime Payment Issue
+7. Other Salary Issue
+
+Fields:
+- Category
+- Subject
+- Description
+- Salary Month
+- Expected Amount if applicable
+- Received Amount if applicable
+- Supporting Photo or Document
+- Submission Date
+- Rider ID
+
+After submission:
+- Save to Google Sheets.
+- Notify Admin.
+- Generate Complaint ID.
+- Show status to rider.
+
+Statuses:
+- Submitted
+- Under Review
+- In Progress
+- Waiting for Information
+- Resolved
+- Rejected
+
+Admin can:
+- View issue.
+- Filter by rider, project and location.
+- Review supporting documents.
+- Add response.
+- Update status.
+- Record resolution details.
+
+Never display salary information belonging to another rider.
+
+## 17. Other Rider Complaints
+
+Categories:
+- Bike Problem
+- Accommodation Problem
+- Project Problem
+- Supervisor Complaint
+- Working Hours Issue
+- Document Issue
+- Safety Issue
+- Other Complaint
+
+Allow photo/document attachments.
+
+Maintain complete complaint history and admin replies.
+
+Rider must be able to track each complaint.
+
+---
+
+# PART 7 – RIDER REVIEWS AND FEEDBACK
+
+## 18. Rider Reviews
+
+Add a Rider Reviews section.
+
+Riders can rate:
+- Company Management
+- Supervisors
+- Project
+- Bike Condition
+- Maintenance Service
+- Accommodation
+- Overall Experience
+
+Use 1–5 star ratings.
+
+Allow written comments.
+
+Admin can:
+- View all reviews.
+- Filter by project and location.
+- Search by rider.
+- View rating statistics.
+- Reply to reviews.
+- Mark as Reviewed.
+- Mark as Resolved.
+
+Prevent duplicate reviews where a review is restricted to one per event or service.
+
+Respect privacy settings and do not expose private complaints to other riders.
+
+---
+
+# PART 8 – SEPARATE FLEDX MECHANIC APP
+
+## 19. Create a Completely Separate Mechanic App
+
+IMPORTANT:
+
+I want a separate and fully working Mechanic App.
+
+Do not simply add a mechanic screen inside the Rider App.
+
+Create a dedicated application with its own:
+- Login
+- Registration
+- Dashboard
+- Navigation
+- Job Management
+- Maintenance Records
+- Attendance
+- Overtime
+- Invoices
+- Bike Handover
+- Profile
+
+It must use the same Google Sheets database and central Apps Script API.
+
+Make the Mechanic App fully mobile-friendly.
+
+Support Android phones, tablets and desktop screens.
+
+## 20. Mechanic Registration
+
+Registration fields:
+
+- Full Name
+- Mobile Number
+- Email Address
+- Mechanic ID
+- Profile Photo
+- Workshop or Location
+- Experience
+- Specialization
+- Create Login PIN
+
+Mechanic should be able to register and set a PIN.
+
+Admin approval is mandatory before account activation.
+
+Prevent duplicate Mechanic IDs and unauthorized registration.
+
+## 21. Mechanic Login
+
+Login using:
+- Mechanic ID
+- PIN
+
+Features:
+- Secure authentication
+- Forgot PIN
+- Admin PIN reset
+- Account status
+- Session management
+
+Store PINs only as secure password hashes, never as plain text.
+
+Only approved mechanics can log in.
+
+## 22. Mechanic Dashboard
+
+Display:
+
+- Total Assigned Jobs
+- New Requests
+- Accepted Jobs
+- Pending Jobs
+- Work in Progress
+- Completed Jobs
+- Bikes Under Repair
+- Total Bikes Repaired
+- Today's Attendance
+- Total Working Hours
+- Overtime Hours
+- Recent Job History
+
+Use real Google Sheets data.
+
+## 23. Mechanic Job Management
+
+Mechanic can receive assigned maintenance requests.
+
+Each job displays:
+- Job ID
+- Request ID
+- Rider Name
+- Rider ID
+- Bike Registration Number
+- Bike Model
+- Project
+- Location
+- Maintenance Category
+- Rider Description
+- Uploaded Photos
+- Admin Instructions
+
+Mechanic actions:
+- Accept Job
+- Reject Job
+- Start Work
+- Update Progress
+- Add Repair Notes
+- Add Spare Parts
+- Add Labour Cost
+- Upload Photos
+- Complete Work
+- Generate Invoice
+- Record Bike Handover
+
+All changes must be saved to Google Sheets before showing success.
+
+## 24. Mechanic Job Status Workflow
+
+Use these statuses:
+
+1. New Request
+2. Assigned
+3. Accepted
+4. Rejected
+5. Bike Received
+6. Work Started
+7. Work In Progress
+8. Waiting for Parts
+9. Work Completed
+10. Invoice Generated
+11. Bike Ready
+12. Bike Handed Over
+13. Closed
+
+Record each status transition with date, time and user ID.
+
+Admin must be able to view the full timeline.
+
+---
+
+# PART 9 – BIKE MAINTENANCE AND OIL CHANGE SYSTEM
+
+## 25. Rider Maintenance Request
+
+Rider can submit a maintenance request.
+
+Categories:
+- Engine Oil Change
+- General Maintenance
+- Brake Repair
+- Tyre Replacement
+- Battery Problem
+- Engine Problem
+- Chain and Sprocket
+- Electrical Problem
+- Accident Damage
+- Other Repairs
+
+Fields:
+- Bike ID
+- Bike Registration
+- Request Type
+- Description
+- Odometer / KM Reading
+- Photos
+- Rider ID
+- Date and Time
+
+## 26. Admin Approval Workflow
+
+The workflow must be:
+
+Rider submits request.
+
+↓
+
+Google Sheets saves request.
+
+↓
+
+Admin receives notification.
+
+↓
+
+Admin reviews request.
+
+↓
+
+Admin approves or rejects request.
+
+↓
+
+If approved, request is sent to Mechanic App.
+
+↓
+
+Mechanic accepts or rejects the job.
+
+↓
+
+Mechanic performs maintenance.
+
+↓
+
+Mechanic generates invoice.
+
+↓
+
+Invoice appears in Rider App and Admin Panel.
+
+↓
+
+Bike is handed back to rider.
+
+Never send a job to a mechanic before the required Admin approval.
+
+## 27. Maintenance Invoice
+
+Mechanic enters:
+
+- Labour Charges
+- Engine Oil Cost
+- Spare Parts Cost
+- Other Expenses
+- Quantity
+- Description
+- Total Amount
+- Repair Notes
+- Before Photos
+- After Photos
+
+Automatically calculate totals.
+
+Generate a professional invoice with:
+- FLEDX Branding
+- Invoice ID
+- Job ID
+- Rider Name
+- Bike Registration
+- Mechanic Name
+- Service Date
+- Itemized Charges
+- Total Amount
+- Admin Approval Status
+
+Allow PDF invoice generation and viewing in Rider App and Admin Panel.
+
+Rider must only see invoices related to their assigned bike and requests.
+
+---
+
+# PART 10 – MECHANIC ATTENDANCE AND OVERTIME
+
+## 28. Attendance Tracking
+
+Mechanic can:
+- Start Attendance
+- Start Job
+- Take Break
+- Resume Work
+- End Job
+- End Attendance
+
+Record:
+- Mechanic ID
+- Date
+- Login Time
+- Start Time
+- Break Start
+- Break End
+- End Time
+- Total Working Hours
+
+## 29. Overtime Calculation
+
+Admin can configure:
+- Standard Working Hours
+- Work Schedule
+- Break Duration
+- Overtime Rules
+
+Calculate:
+
+Total Working Time = End Time - Start Time - Break Time.
+
+Overtime = Actual Working Time - Standard Working Hours, with a minimum of zero.
+
+Do not assume every extra hour is automatically approved overtime.
+
+Provide Admin approval for overtime where required.
+
+Admin can view:
+- Mechanic Name
+- Mechanic ID
+- Bike Worked On
+- Job ID
+- Working Date
+- Working Hours
+- Overtime Hours
+- Overtime Approval Status
+
+---
+
+# PART 11 – BIKE HANDOVER AND RECEIVING HISTORY
+
+## 30. Bike Receiving
+
+When a mechanic receives a bike, record:
+
+- Bike ID
+- Registration Number
+- Rider Name
+- Rider ID
+- Mechanic ID
+- Date and Time
+- Odometer Reading
+- Fuel Level
+- Bike Condition
+- Existing Damage
+- Accessories
+- Photos
+- Receiving Notes
+
+## 31. Bike Handover
+
+When a bike is returned to the rider, record:
+
+- Bike ID
+- Rider ID
+- Mechanic ID
+- Job ID
+- Handover Date
+- Handover Time
+- Final Bike Condition
+- Final Odometer
+- Repair Summary
+- Photos
+- Rider Confirmation
+- Mechanic Confirmation
+
+Maintain complete history.
+
+Rider and mechanic must be able to view authorized handover records.
+
+Admin must be able to view the full history for every bike.
+
+Do not close a handover without the required confirmations.
+
+---
+
+# PART 12 – MECHANIC MANAGEMENT IN ADMIN PANEL
+
+## 32. Mechanic Administration
+
+Admin must be able to:
+
+- View mechanic registrations.
+- Approve registrations.
+- Reject registrations.
+- Activate or deactivate mechanics.
+- Assign jobs.
+- Reassign jobs.
+- View mechanic availability.
+- View mechanic attendance.
+- View overtime.
+- Approve overtime.
+- View completed jobs.
+- View invoices.
+- View bike repair history.
+- Compare mechanic workload.
+- Review mechanic performance.
+
+Add filters by:
+- Mechanic ID
+- Mechanic Name
+- Location
+- Job Status
+- Date
+- Bike Registration
+- Overtime Status
+
+---
+
+# PART 13 – NOTIFICATION SYSTEM
+
+## 33. Central Notifications
+
+Create a centralized notification system.
+
+Notify Admin when:
+- Rider submits emergency alert.
+- Rider submits salary issue.
+- Rider submits complaint.
+- Rider submits maintenance request.
+- Mechanic registers.
+- Mechanic completes a job.
+- Mechanic submits an invoice.
+- Mechanic requests overtime approval.
+
+Notify Mechanic when:
+- Admin assigns a job.
+- Admin approves a request.
+- Job is reassigned.
+- New instructions are added.
+
+Notify Rider when:
+- Admin approves or rejects maintenance.
+- Mechanic accepts a job.
+- Repair starts.
+- Repair completes.
+- Invoice is generated.
+- Bike is ready.
+- Admin replies to complaint.
+- Salary issue status changes.
+- Admin sends announcement.
+
+Notifications must have:
+- Notification ID
+- Recipient ID
+- Recipient Role
+- Title
+- Message
+- Type
+- Related Record ID
+- Read/Unread Status
+- Timestamp
+
+In-app notifications are mandatory.
+
+Push notifications can be implemented where browser/device permissions and infrastructure support them. Do not claim push notifications work without testing them.
+
+---
+
+# PART 14 – GOOGLE DRIVE INTEGRATION
+
+## 34. File Storage
+
+Use Google Drive for:
+- Rider Profile Photos
+- Mechanic Profile Photos
+- Emergency Photos
+- Bike Photos
+- Maintenance Photos
+- Invoice PDFs
+- Complaint Attachments
+- Documents
+
+Organize folders by category.
+
+Example:
+
+FLEDX/
+- Riders/
+- Mechanics/
+- Emergency/
+- Bike_Maintenance/
+- Invoices/
+- Complaints/
+- Documents/
+
+Save Drive file IDs and links in Google Sheets.
+
+Verify upload success before confirming the associated record.
+
+Do not expose private Drive files publicly without authorization.
+
+---
+
+# PART 15 – REPORTS AND EXPORTS
+
+## 35. Admin Reports
+
+Create reports for:
+
+- Rider List
+- Project-wise Riders
+- Location-wise Riders
+- Bike Assignments
+- Bike Maintenance
+- Emergency Reports
+- Salary Complaints
+- Rider Complaints
+- Rider Reviews
+- Mechanic Attendance
+- Mechanic Overtime
+- Mechanic Performance
+- Maintenance Invoices
+- Bike Handover History
+
+Add:
+- Date Range
+- Project Filter
+- Location Filter
+- Rider Filter
+- Mechanic Filter
+- Bike Filter
+
+Allow authorized Admin users to export reports to CSV or PDF.
+
+Reports must be generated from actual Google Sheets records.
+
+---
+
+# PART 16 – SECURITY AND ACCESS CONTROL
+
+## 36. Role-Based Access Control
+
+Create these roles:
+
+1. Super Admin
+2. Admin
+3. Rider
+4. Mechanic
+
+Permissions:
+
+Super Admin:
+- Full system access.
+- Manage Admin accounts.
+- Configure system settings.
+- Manage database permissions.
+
+Admin:
+- Manage riders.
+- Manage bikes.
+- Approve maintenance.
+- Manage emergencies.
+- Handle salary issues.
+- Manage mechanics.
+- Review invoices.
+- Manage projects and locations.
+
+Rider:
+- Access own profile.
+- View own bike.
+- Submit emergencies.
+- Share own location.
+- Submit complaints.
+- Submit reviews.
+- Request maintenance.
+- View own invoices.
+
+Mechanic:
+- Access own profile.
+- View assigned jobs.
+- Update authorized job statuses.
+- Record attendance.
+- Record overtime.
+- Add repair details.
+- Generate invoices.
+- Record bike receiving and handover.
+
+Every backend API request must validate the user's authenticated identity and permissions.
+
+Never trust role information supplied only by the frontend.
+
+Use secure sessions, hashed PINs/passwords, appropriate access checks and audit logs.
+
+---
+
+# PART 17 – MOBILE FRIENDLY DESIGN
+
+## 37. Three Separate Applications
+
+Create separate user experiences.
+
+### Rider App
+Designed for riders using Android mobile phones.
+
+### Mechanic App
+Designed for mechanics using Android mobile phones.
+
+### Admin Panel
+Designed primarily for desktop and also responsive on mobile/tablet.
+
+All must have:
+- FLEDX Branding
+- Consistent design system
+- Responsive navigation
+- Loading states
+- Error states
+- Confirmation dialogs
+- Accessible buttons
+- Clean dashboards
+- Search and filters
+
+The Mechanic App must not look like a copy of the Rider App. It should have its own mechanic-focused interface.
+
+---
+
+# PART 18 – TECHNICAL DEVELOPMENT REQUIREMENTS
+
+## 38. Existing Project Inspection
+
+Before writing code, inspect:
+
+1. Project file structure.
+2. Existing frontend framework.
+3. Existing Rider App components.
+4. Existing Admin Panel.
+5. Existing Apps Script projects.
+6. Existing Google Spreadsheet ID.
+7. Existing 21 spreadsheet tabs.
+8. Existing registration and login logic.
+9. Existing deployment configuration.
+10. Existing Google Drive integrations.
+
+Prepare a compatibility plan.
+
+Do not replace working functionality unnecessarily.
+
+## 39. Code Quality
+
+Requirements:
+- Reusable components.
+- Reusable Apps Script services.
+- Centralized API functions.
+- Consistent naming.
+- Proper validation.
+- Error handling.
+- Secure authentication.
+- Responsive design.
+- No hardcoded demo data.
+- No fake success responses.
+- No duplicate records.
+- No broken routes.
+- No missing dependencies.
+
+Maintain a clear separation between:
+- Frontend UI
+- Authentication
+- Backend API
+- Google Sheets services
+- Google Drive services
+- Notifications
+- Business logic
+
+## 40. Testing
+
+Test the complete system using real Google Sheets records.
+
+### Rider Tests
+- Registration.
+- Login.
+- Dashboard.
+- Bike information.
+- Emergency alert.
+- Camera photo capture.
+- GPS sharing.
+- Salary complaint.
+- Other complaints.
+- Reviews.
+- Maintenance request.
+- Invoice viewing.
+
+### Admin Tests
+- Rider approval.
+- Emergency response.
+- Alerts and announcements.
+- Filters.
+- Salary issue management.
+- Complaint replies.
+- Reviews.
+- Maintenance approval.
+- Mechanic management.
+- Invoice approval.
+- Reports.
+
+### Mechanic Tests
+- Registration.
+- Admin approval.
+- Login with PIN.
+- Job receiving.
+- Job acceptance.
+- Repair updates.
+- Attendance.
+- Overtime.
+- Spare parts.
+- Invoice generation.
+- Bike receiving.
+- Bike handover.
+
+### Database Tests
+- Verify every record is saved in Google Sheets.
+- Verify updates appear in all applications.
+- Verify rejected requests are recorded.
+- Verify failed writes do not show success.
+- Verify duplicate submissions are prevented.
+- Verify simultaneous updates do not overwrite records.
+- Verify unauthorized access is blocked.
+
+---
+
+# PART 19 – IMPLEMENTATION PLAN
+
+## 41. Development Order
+
+Build the system in the following order:
+
+PHASE 1:
+Inspect existing project and database. Prepare architecture and compatibility plan.
+
+PHASE 2:
+Implement and test the centralized Google Sheets and Apps Script API.
+
+PHASE 3:
+Upgrade the existing Rider App.
+
+PHASE 4:
+Upgrade the existing Admin Panel.
+
+PHASE 5:
+Create the separate Mechanic App.
+
+PHASE 6:
+Implement maintenance, invoice, attendance and overtime workflows.
+
+PHASE 7:
+Implement emergency alerts, live location, camera capture, complaints, salary issues and reviews.
+
+PHASE 8:
+Implement notifications, Google Drive storage, reports and filters.
+
+PHASE 9:
+Perform end-to-end testing and fix all issues.
+
+PHASE 10:
+Provide deployment instructions and final production-ready code.
+
+Do not skip the database integration or testing phases.
+
+---
+
+# PART 20 – FINAL DELIVERY REQUIREMENTS
+
+I need an actual working system, not just a UI design, mockup or static preview.
+
+Provide:
+
+1. Complete updated Rider App code.
+2. Complete updated Admin Panel code.
+3. Complete separate Mechanic App code.
+4. Complete updated Google Apps Script backend.
+5. Google Sheets database setup and header structure.
+6. Google Drive integration.
+7. API endpoint documentation.
+8. Authentication and permissions setup.
+9. Deployment instructions.
+10. Testing instructions.
+11. List of modified and newly created files.
+12. Any required configuration values.
+
+For every code update, provide complete files, not incomplete fragments.
+
+Do not overwrite existing project files without checking their current contents.
+
+Do not invent successful integrations.
+
+If an external permission, configuration or deployment action is required, clearly explain it.
+
+If the project is too large to implement in one response, complete it phase by phase while maintaining compatibility. Never claim that an incomplete phase is finished.
+
+# FINAL SYSTEM ARCHITECTURE
+
+GOOGLE SHEETS – PRIMARY DATABASE
+        ↕
+GOOGLE APPS SCRIPT – CENTRAL BACKEND
+        ↕
+    THREE APPLICATIONS
+
+1. FLEDX RIDER APP
+2. FLEDX MECHANIC APP
+3. FLEDX ADMIN PANEL
+
+GOOGLE DRIVE – PHOTOS AND DOCUMENTS
+
+ALL RECORDS MUST BE SAVED IN GOOGLE SHEETS FIRST.
+
+ALL APPLICATIONS MUST READ THE LATEST DATA FROM THE SAME GOOGLE SHEETS DATABASE THROUGH THE CENTRAL APPS SCRIPT API.
+
+Start by inspecting my existing FLEDX project and report the current architecture before modifying the code. Then begin implementation phase by phase.
+
+Do not stop at recommendations. Build the actual integrated application.

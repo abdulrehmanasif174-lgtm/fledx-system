@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="112" fill="#102139"/>
+  <rect x="24" y="24" width="464" height="464" rx="96" fill="none" stroke="#16C5AC" stroke-opacity="0.28" stroke-width="8"/>
+  <!-- Stylized FLEDX speed chevron & bike emblem -->
+  <path d="M126 160h210l-34 52H194l-16 32h112l-30 48H154l-26 60h-56l54-192z" fill="#16C5AC"/>
+  <circle cx="338" cy="322" r="46" fill="none" stroke="#FFFFFF" stroke-width="18"/>
+  <circle cx="338" cy="322" r="14" fill="#16C5AC"/>
+  <path d="M254 322h42M306 232h68l28 52" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="256" y="438" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="60" letter-spacing="8" fill="#FFFFFF">FLEDX</text>
+</svg>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#102139" />
+    <title>FLEDX — Offline</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #102139;
+        color: #ffffff;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .card {
+        max-width: 380px;
+        width: 100%;
+        background: #172e4f;
+        border: 1px solid rgba(22, 197, 172, 0.35);
+        border-radius: 20px;
+        padding: 28px 24px;
+        text-align: center;
+      }
+      .badge {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: #16c5ac;
+        color: #102139;
+        font-weight: 800;
+        font-size: 24px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 16px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 20px;
+      }
+      p {
+        margin: 0 0 20px;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #cbd5e1;
+      }
+      button {
+        width: 100%;
+        height: 44px;
+        border: none;
+        border-radius: 12px;
+        background: #16c5ac;
+        color: #102139;
+        font-weight: 700;
+        font-size: 14px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="badge">F</div>
+      <h1>You Are Offline</h1>
+      <p>FLEDX requires an active internet connection to sync live data with the central database. Reconnect and tap retry.</p>
+      <button type="button" onclick="window.location.reload()">Retry Connection</button>
+    </div>
+  </body>
+</html>

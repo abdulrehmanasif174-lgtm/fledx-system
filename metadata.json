@@ -1,0 +1,10 @@
+{
+  "name": "Remix Remix FLEDX Rider Management System",
+  "description": "Complete FLEDX Delivery Service Rider App, Admin Web Panel, Google Apps Script Backend, and Flutter Mobile Codebase.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

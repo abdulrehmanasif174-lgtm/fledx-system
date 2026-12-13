@@ -1,0 +1,1185 @@
+# MASTER DEVELOPMENT PROMPT — FLEDX DELIVERY SERVICE
+## Complete Rider Mobile App + Admin Panel + Google Sheets Database + Google Apps Script Backend
+
+You are a senior full-stack mobile app developer, UI/UX designer, Google Apps Script developer and database architect.
+
+I want you to BUILD a complete working FLEDX Rider Management System.
+
+This is NOT a request for a screenshot, design concept, static HTML page or frontend-only prototype.
+
+I need a real application with:
+1. Android Rider App.
+2. iPhone Rider App.
+3. Separate Admin Web Panel.
+4. Google Sheets as the main database.
+5. Google Apps Script as the backend API.
+6. Google Drive for private documents and images.
+7. Real-time or near-real-time data synchronization.
+
+Follow every requirement below. Do not skip features or replace them with sample buttons.
+
+# PART 1 — TECHNOLOGY AND SYSTEM ARCHITECTURE
+
+Use the following architecture:
+
+**Rider Mobile App**
+- Flutter.
+- One shared codebase for Android and iOS.
+- Responsive mobile-first interface.
+- Secure API communication.
+
+**Backend**
+- Google Apps Script Web App.
+- Server-side authentication and authorization.
+- Google Sheets database.
+- Google Drive private file storage.
+- Server-side business logic.
+
+**Admin Panel**
+- Responsive web application.
+- Secure Admin login.
+- Connect to the same Apps Script backend.
+- Desktop and mobile browser support.
+
+**Database**
+- Use one Google Spreadsheet as the primary database.
+- Do not connect the mobile application directly to Google Sheets.
+- All database operations must go through Apps Script.
+- Store spreadsheet ID and Drive folder IDs in Script Properties.
+- Never expose Admin credentials or private configuration to the Rider App.
+
+Before coding, provide the architecture and folder structure. Then build the complete system.
+
+# PART 2 — FLEDX APP DESIGN
+
+Keep the same visual design as my previous FLEDX Rider App preview.
+
+Do not create a different design.
+
+**Brand colours**
+- Navy Blue: #102139
+- Teal: #16C5AC
+- White: #FFFFFF
+- Light background: #F5F7FA
+- Text: dark navy and grey.
+
+**Design requirements**
+- Premium professional delivery company appearance.
+- Clean dashboard cards.
+- Rounded corners.
+- Modern icons.
+- Clear buttons.
+- Proper spacing.
+- Professional typography.
+- Loading indicators.
+- Success and error messages.
+- Empty states.
+- Confirmation dialogs.
+- Responsive layouts for different phone sizes.
+
+**Bottom navigation**
+1. Home
+2. My Bike
+3. Oil Change
+4. My Profile
+
+**Hamburger menu**
+1. My Profile
+2. My Bike
+3. My Documents
+4. Mulkiya
+5. Oil Change
+6. My Requests
+7. Notifications
+8. Live Chat / Support
+9. Language
+10. Logout
+
+Support English and Arabic. Arabic must use proper right-to-left layout.
+
+# PART 3 — GOOGLE SHEETS DATABASE
+
+Create a setup script named `setupFledxSystem()`.
+
+When executed, it must:
+- Create the required spreadsheet if one is not configured.
+- Create missing tabs.
+- Add exact column headers.
+- Create required Drive folders.
+- Save IDs in Script Properties.
+- Create default settings.
+- Avoid deleting existing records.
+- Avoid creating duplicate tabs.
+- Display the spreadsheet URL and Drive folder URL in the execution log.
+
+Use these exact sheet structures.
+
+### 1. Riders
+
+Columns:
+
+`RiderID, FullName, Mobile, Project, BikeBrand, BikeOwner, WorkLocation, PINHash, Status, RegistrationDate, ApprovedBy, ApprovalDate, RejectionReason, LastLogin, CreatedAt, UpdatedAt`
+
+Status values:
+- PENDING
+- APPROVED
+- REJECTED
+- SUSPENDED
+
+RiderID must be unique.
+
+### 2. Bikes
+
+Columns:
+
+`BikeID, BikeBrand, BikeModel, RegistrationNumber, ChassisNumber, EngineNumber, CurrentKM, BikeStatus, BikeOwner, WorkLocation, MulkiyaFileID, MulkiyaExpiry, CreatedAt, UpdatedAt`
+
+Bike status:
+- AVAILABLE
+- ASSIGNED
+- PARKING
+- MAINTENANCE
+
+### 3. Handover
+
+Columns:
+
+`HandoverID, RiderID, RiderName, BikeID, RegistrationNumber, HandoverDate, HandoverTime, AdminEmail, Remarks, CreatedAt`
+
+This is an append-only history sheet.
+
+Do NOT add Handover KM.
+
+### 4. Receiving
+
+Columns:
+
+`ReceivingID, RiderID, RiderName, BikeID, RegistrationNumber, ReceivingDate, ReceivingTime, BikeCondition, NextBikeStatus, AdminEmail, Remarks, CreatedAt`
+
+This is an append-only history sheet.
+
+Do NOT add Receiving KM.
+
+### 5. Live_Assigned_Bikes
+
+Columns:
+
+`AssignmentID, RiderID, RiderName, BikeID, BikeBrand, RegistrationNumber, WorkLocation, AssignedDate, AssignmentStatus, UpdatedAt`
+
+This sheet stores the current active assignments.
+
+Rules:
+- One rider can have only one active bike.
+- One bike can have only one active rider.
+- AssignmentStatus must be ACTIVE or INACTIVE.
+- Only ACTIVE assignments are displayed in Rider App.
+
+### 6. Documents
+
+Columns:
+
+`DocumentID, RiderID, DocumentType, DriveFileID, FileName, UploadDate, ExpiryDate, ReviewStatus, AdminRemarks, ReviewedBy, ReviewedAt`
+
+Document types:
+- EMIRATES_ID
+- DRIVING_LICENCE
+- MULKIYA
+
+Mulkiya must also be linked to BikeID, not just RiderID. Add a `BikeID` column for Mulkiya records.
+
+ReviewStatus:
+- PENDING
+- APPROVED
+- REJECTED
+- EXPIRED
+
+### 7. Oil_Change
+
+Columns:
+
+`RequestID, RiderID, BikeID, RegistrationNumber, PreviousServiceKM, SubmittedKM, DueKM, RequestDate, RequestStatus, AdminRemarks, ApprovedBy, ApprovalDate, InvoiceNumber, InvoiceDriveFileID, PenaltyAmount, CreatedAt`
+
+RequestStatus:
+- PENDING
+- APPROVED
+- REJECTED
+- COMPLETED
+
+### 8. Requests
+
+Columns:
+
+`RequestID, RiderID, RequestType, Description, RequestDate, Status, AdminRemarks, UpdatedAt`
+
+### 9. Notifications
+
+Columns:
+
+`NotificationID, RiderID, Title, Message, NotificationType, IsRead, CreatedAt`
+
+### 10. Chat_Messages
+
+Columns:
+
+`MessageID, ConversationID, RiderID, SenderType, MessageText, AttachmentFileID, AttachmentType, SentAt, IsRead`
+
+SenderType:
+- RIDER
+- ADMIN
+
+### 11. Projects
+
+Columns:
+
+`ProjectID, ProjectName, IsActive`
+
+Default projects:
+- Noon Food
+- Keeta
+- Careem
+- Lulu
+- Amazon
+- Carrefour
+- Talabat
+- Noon Minutes
+
+### 12. Bike_Brands
+
+Columns:
+
+`BrandID, BrandName, IsActive`
+
+Default brands:
+- Saniya
+- Honda 150
+- Honda 160
+- Pulsar
+- Hunak
+
+### 13. Bike_Owners
+
+Columns:
+
+`OwnerID, OwnerName, IsActive`
+
+Default owners:
+- FLEDX Delivery Service
+- Easy Lease
+- Noon Food Contractor
+- Star Care
+- Other
+
+### 14. Work_Locations
+
+Columns:
+
+`LocationID, LocationName, IsActive`
+
+Default locations:
+- Abu Dhabi
+- Al Ain
+- Madina Zayed
+- Dubai
+- Sharjah
+- Ajman
+
+### 15. Settings
+
+Columns:
+
+`SettingKey, SettingValue, Description`
+
+Include:
+- COMPANY_NAME = FLEDX Delivery Service
+- OIL_SERVICE_INTERVAL = 1500
+- OIL_ELIGIBILITY_KM = 1400
+- OIL_WARNING_KM = 1600
+- OIL_PENALTY_KM = 1650
+- OIL_PENALTY_AMOUNT = 30
+- CURRENCY = AED
+- ADMIN_EMAIL
+- TIMEZONE = Asia/Dubai
+
+### 16. Admin_Users
+
+Columns:
+
+`AdminID, AdminName, AdminEmail, PasswordHash, Role, IsActive, CreatedAt`
+
+### 17. Activity_Logs
+
+Columns:
+
+`LogID, UserType, UserID, Action, Description, Timestamp`
+
+IMPORTANT:
+Use consistent column names throughout all code. Do not use different column names in different functions.
+
+# PART 4 — RIDER REGISTRATION
+
+Create a complete registration page.
+
+Fields:
+1. Full Name
+2. Rider ID
+3. Mobile Number
+4. Project
+5. Bike Brand
+6. Bike Owner
+7. Work Location
+8. PIN
+9. Confirm PIN
+
+Registration design:
+- Premium FLEDX header.
+- Clear input labels.
+- Dropdown arrows.
+- Show/Hide PIN button.
+- Submit Registration button.
+- Already have an account? Login link.
+
+Dropdowns must load from Google Sheets.
+
+Registration rules:
+- All required fields must be validated.
+- Rider ID must be unique.
+- Compare Rider IDs without accidental spaces.
+- Block duplicate registrations.
+- Use a server-side lock when checking and creating Rider IDs.
+- Save PIN as a secure salted hash.
+- Never save plain-text PIN.
+- Never return PINHash to the mobile application.
+- New registration status must be PENDING.
+- Show confirmation after successful registration.
+- Do not permit login until Admin approval.
+
+Do not request documents during registration.
+
+# PART 5 — RIDER LOGIN AND SECURITY
+
+Login screen:
+- Rider ID input.
+- PIN input.
+- Show/Hide PIN.
+- Login button.
+- Registration link.
+- Forgot PIN / Contact Admin link.
+
+Login rules:
+- Authenticate on Apps Script server.
+- Verify PIN hash securely.
+- Check rider status.
+- PENDING: show waiting for approval.
+- REJECTED: show rejection message.
+- SUSPENDED: block access.
+- APPROVED: create secure session.
+
+Session requirements:
+- Generate unpredictable session tokens.
+- Store sessions securely on the server.
+- Give sessions an expiry time.
+- Validate session on every protected API call.
+- Add logout/revoke session functionality.
+- Never trust a RiderID sent from the phone as proof of identity.
+- Get the authenticated RiderID from the validated session.
+- Prevent riders from accessing other riders' records.
+
+# PART 6 — HOME DASHBOARD
+
+After login, show:
+
+Header:
+- FLEDX logo.
+- Notifications icon.
+- Rider profile avatar.
+
+Welcome:
+- Welcome, [Rider Name].
+- Rider ID.
+- Approved status.
+
+Bike card:
+- Bike Brand.
+- Bike Model.
+- Registration Number.
+- Work Location.
+- Current KM.
+- Assignment Status.
+
+Quick action cards:
+- My Documents.
+- My Bike.
+- Oil Change.
+- Live Chat.
+
+Dashboard must fetch actual data from the backend.
+
+If there is no assigned bike, show:
+"No bike currently assigned. Please contact Admin."
+
+Do not show invented bike data.
+
+# PART 7 — MY PROFILE
+
+Load profile using the authenticated Rider session.
+
+Show:
+- Full Name.
+- Rider ID.
+- Mobile.
+- Project.
+- Bike Brand.
+- Bike Owner.
+- Work Location.
+- Account Status.
+
+Allow only approved profile changes.
+
+RiderID and Status cannot be edited by the rider.
+
+When a profile is updated, save changes to Google Sheets and show confirmation.
+
+# PART 8 — MY BIKE AND ASSIGNMENT
+
+Load the current bike using Live_Assigned_Bikes.
+
+Display:
+- Bike Brand.
+- Bike Model.
+- Registration Number.
+- Bike Owner.
+- Work Location.
+- Current KM.
+- Assignment Date.
+- Bike Status.
+
+Only show the currently assigned bike.
+
+If Admin receives the bike:
+- Mark old assignment INACTIVE.
+- Remove it from the rider's current bike view.
+- Update bike status to PARKING or AVAILABLE.
+- Save Receiving history.
+
+If Admin hands over another bike:
+- Check that the bike is not assigned to another rider.
+- Check that rider has no other active bike.
+- Create a new Handover history record.
+- Create a new ACTIVE assignment.
+- Set bike status to ASSIGNED.
+- Update the rider's app.
+
+Use a server-side lock to prevent two Admins assigning the same bike simultaneously.
+
+# PART 9 — MY DOCUMENTS
+
+Create a professional document management page.
+
+Document cards:
+1. Emirates ID.
+2. Driving Licence.
+
+Each card shows:
+- Document status.
+- Expiry date.
+- Upload date.
+- View document button.
+- Replace document button.
+
+Upload options:
+- Camera.
+- Gallery.
+- File picker.
+
+Upload workflow:
+1. Select or capture file.
+2. Show preview.
+3. Confirm upload.
+4. Send file securely to Apps Script.
+5. Validate file type and size.
+6. Save file in private Google Drive folder.
+7. Save Drive File ID and metadata in Documents sheet.
+8. Show upload success.
+9. Notify Admin.
+
+Admin can approve or reject documents and add remarks.
+
+Do not make Google Drive files public.
+
+Do not expose direct private Drive file URLs to unauthorized users.
+
+# PART 10 — MULKIYA
+
+Mulkiya must belong to a bike.
+
+Admin uploads Mulkiya while managing the bike.
+
+Store:
+- BikeID.
+- Registration Number.
+- Mulkiya file.
+- Expiry Date.
+
+Rider can view Mulkiya only if that bike is currently assigned to the rider.
+
+If the bike is received back:
+- Previous rider immediately loses access.
+- New assigned rider gains access automatically.
+
+Do not show a bike's Mulkiya to an unassigned rider.
+
+# PART 11 — OIL CHANGE SYSTEM
+
+Implement the exact FLEDX oil change rules.
+
+Settings:
+- Service interval: 1,500 KM.
+- Eligibility: 1,400 KM.
+- Warning: 1,600 KM.
+- Penalty threshold: 1,650 KM.
+- Penalty: AED 30.
+
+IMPORTANT:
+Calculate these thresholds from the last approved oil service KM, not from a random fixed number.
+
+Example:
+Last approved service at 20,000 KM.
+
+- Eligible at 21,400 KM.
+- Normal service due at 21,500 KM.
+- Warning at 21,600 KM.
+- Penalty at 21,650 KM or above.
+
+Rider oil change screen:
+- Assigned bike.
+- Registration Number.
+- Last approved service KM.
+- Current submitted KM.
+- Next service due KM.
+- Eligibility status.
+- Warning message.
+- Penalty information.
+- Submit Oil Change Request button.
+
+Rider enters current odometer KM.
+
+Validation:
+- KM must be numeric.
+- KM must not be less than the last accepted KM.
+- Prevent duplicate pending requests.
+- Verify rider's current bike assignment.
+- Calculate eligibility on server.
+- Do not trust calculations supplied by the mobile app.
+
+Admin review:
+- Show rider details.
+- Show bike details.
+- Show previous service KM.
+- Show submitted KM.
+- Approve or Reject.
+- Add Admin remarks.
+
+On approval:
+- Save approved service KM.
+- Calculate next service due KM.
+- Generate unique invoice number.
+- Generate FLEDX branded PDF invoice.
+- Store PDF privately in Google Drive.
+- Save invoice Drive File ID in Oil_Change.
+- Notify rider.
+
+On rejection:
+- Save rejection reason.
+- Notify rider.
+
+Penalty:
+- Apply AED 30 when the configured penalty threshold is reached.
+- Record penalty in the request or related financial record.
+- Do not automatically deduct money from a rider.
+- Display the penalty clearly to Admin and rider.
+
+# PART 12 — MY REQUESTS
+
+Create request history screen.
+
+Show:
+- Request ID.
+- Request Type.
+- Date.
+- Description.
+- Status.
+- Admin Remarks.
+
+Rider must only see their own requests.
+
+Add a request submission page if required.
+
+# PART 13 — LIVE CHAT
+
+Create a modern chat interface.
+
+Rider features:
+- Send text.
+- Capture live photo.
+- Select image from gallery.
+- See message timestamps.
+- See Admin replies.
+- See unread count.
+- See sending and failure status.
+
+Admin features:
+- View conversations.
+- Search by Rider ID and name.
+- Open individual rider conversation.
+- Reply to rider.
+- Send photo attachments.
+- Mark messages read.
+
+Database:
+Save text and attachment metadata in Chat_Messages.
+
+File storage:
+Save attachments in private Google Drive folders.
+
+Conversation privacy:
+- Every conversation must be linked to one RiderID.
+- Riders can only access their own conversation.
+- Admin access must be checked server-side.
+
+Use efficient polling or another suitable mechanism for near-real-time updates.
+
+# PART 14 — NOTIFICATIONS
+
+Create notification screen.
+
+Examples:
+- Registration approved.
+- Bike assigned.
+- Bike received.
+- Document approved.
+- Document rejected.
+- Document expiry reminder.
+- Oil change eligible.
+- Oil change warning.
+- Oil change approved.
+- Oil change rejected.
+- Admin message received.
+
+Save notifications in Google Sheets.
+
+Show:
+- Title.
+- Message.
+- Date.
+- Read/unread status.
+
+Rider sees only their own notifications.
+
+Mark as read through the backend.
+
+# PART 15 — ADMIN WEB PANEL
+
+Build a separate Admin Panel.
+
+Admin login must be separate from Rider login.
+
+Admin credentials must not be hardcoded into frontend JavaScript.
+
+Admin roles:
+- SUPER_ADMIN
+- ADMIN
+- VIEWER
+
+Apply role-based permissions.
+
+### A. Admin Dashboard
+
+Show live statistics:
+
+Riders:
+- Total Riders.
+- Approved.
+- Pending.
+- Rejected.
+- Suspended.
+
+Bikes:
+- Total Bikes.
+- Assigned.
+- Available.
+- Parking.
+- Maintenance.
+
+Reports:
+- Project-wise rider count.
+- Brand-wise bike count.
+- Location-wise rider count.
+- Current assignments.
+
+All counts must come from Google Sheets, not hardcoded numbers.
+
+### B. Rider Management
+
+Features:
+- Search by Rider ID.
+- Search by name.
+- Filter by Project.
+- Filter by Location.
+- Filter by Status.
+- View rider details.
+- Approve registration.
+- Reject registration.
+- Suspend account.
+- Reactivate account.
+- Update allowed profile fields.
+- View documents.
+- View oil change history.
+- View chat.
+
+### C. Bike Management
+
+Features:
+- Add Bike.
+- Edit Bike.
+- View Bike.
+- Search Registration Number.
+- Update Bike Status.
+- Upload Mulkiya.
+- Update Mulkiya Expiry.
+- View assignment history.
+
+### D. Handover Tab
+
+Fields:
+- Select Rider.
+- Select available Bike.
+- Registration Number.
+- Handover Date.
+- Handover Time.
+- Remarks.
+
+Do not add KM.
+
+On submit:
+- Validate rider.
+- Validate bike availability.
+- Check existing active assignments.
+- Add Handover history.
+- Add Live_Assigned_Bikes active assignment.
+- Change Bike Status to ASSIGNED.
+- Notify rider.
+
+### E. Receiving Tab
+
+Fields:
+- Select currently assigned Rider.
+- Automatically show assigned Bike.
+- Receiving Date.
+- Receiving Time.
+- Bike Condition.
+- Next Bike Status: PARKING or AVAILABLE.
+- Remarks.
+
+Do not add KM.
+
+On submit:
+- Validate current assignment.
+- Add Receiving history.
+- Mark assignment INACTIVE.
+- Change Bike Status.
+- Remove bike from rider's active view.
+- Notify rider.
+
+### F. Document Management
+
+- Pending documents.
+- Approved documents.
+- Rejected documents.
+- Expired documents.
+- View securely.
+- Approve.
+- Reject.
+- Add remarks.
+
+### G. Oil Change Management
+
+- Pending requests.
+- Approved requests.
+- Rejected requests.
+- Rider and bike details.
+- Submitted KM.
+- Previous service KM.
+- Approve and reject actions.
+- Generate invoice after approval.
+
+### H. Chat Management
+
+- List all conversations.
+- Search rider.
+- View messages.
+- Send reply.
+- Attach photo.
+- Show unread messages.
+
+### I. Dropdown Management
+
+Admin can add, edit, deactivate and reactivate:
+- Projects.
+- Bike Brands.
+- Bike Owners.
+- Work Locations.
+
+Existing records must not be deleted just because a dropdown value is deactivated.
+
+### J. Activity Logs
+
+Record important actions:
+- Login.
+- Registration approval.
+- Registration rejection.
+- Bike handover.
+- Bike receiving.
+- Document approval.
+- Oil change approval.
+- Invoice creation.
+- Profile update.
+- Admin changes.
+
+# PART 16 — GOOGLE APPS SCRIPT API
+
+Create a complete Apps Script backend with modular functions.
+
+Required API actions:
+
+**Authentication**
+- registerRider
+- loginRider
+- validateSession
+- logoutRider
+- adminLogin
+- validateAdminSession
+
+**Rider**
+- getRiderDashboard
+- getRiderProfile
+- updateRiderProfile
+- getDropdownData
+
+**Bike**
+- getCurrentAssignedBike
+- getBikeMulkiya
+- getBikeHistory
+
+**Documents**
+- uploadDocument
+- getMyDocuments
+- getDocumentSecurely
+
+**Oil Change**
+- submitOilChangeRequest
+- getMyOilChangeRequests
+- getOilChangeStatus
+
+**Requests**
+- submitRequest
+- getMyRequests
+
+**Notifications**
+- getMyNotifications
+- markNotificationRead
+
+**Chat**
+- getMyConversation
+- sendChatMessage
+- getUnreadMessageCount
+
+**Admin**
+- getAdminDashboard
+- getAllRiders
+- approveRider
+- rejectRider
+- suspendRider
+- getAllBikes
+- addBike
+- updateBike
+- createHandover
+- createReceiving
+- getLiveAssignments
+- reviewDocument
+- getOilChangeRequests
+- approveOilChange
+- rejectOilChange
+- getAllConversations
+- sendAdminMessage
+- getActivityLogs
+- manageDropdowns
+
+Every action must:
+- Validate request parameters.
+- Validate authentication.
+- Validate user permissions.
+- Validate rider ownership.
+- Return consistent JSON.
+- Log important changes.
+- Handle errors safely.
+
+Use a consistent API response:
+
+`{ "success": true, "message": "Operation successful", "data": {} }`
+
+For errors:
+
+`{ "success": false, "message": "Readable error message", "data": null }`
+
+Do not return internal secrets, PIN hashes, passwords or private configuration.
+
+Use LockService for critical operations such as registration, handover, receiving and oil change approvals.
+
+Use appropriate server-side validation and safe spreadsheet access.
+
+# PART 17 — GOOGLE DRIVE STORAGE
+
+Create private folders:
+
+FLEDX_DATA/
+- Rider_Documents/
+- Bike_Mulkiya/
+- Chat_Attachments/
+- Oil_Invoices/
+
+Organize uploaded files by RiderID or BikeID where appropriate.
+
+Store Drive File IDs in Google Sheets.
+
+Validate:
+- Allowed file types.
+- Maximum file size.
+- Authenticated uploader.
+- File ownership and access.
+
+Use secure server-side file access.
+
+Do not make the entire Drive folder public.
+
+# PART 18 — FLUTTER APP SCREENS
+
+Create these actual Flutter screens:
+
+1. Splash Screen.
+2. Login Screen.
+3. Registration Screen.
+4. Pending Approval Screen.
+5. Home Dashboard.
+6. My Profile.
+7. My Bike.
+8. My Documents.
+9. Document Upload.
+10. Mulkiya Viewer.
+11. Oil Change.
+12. Oil Change History.
+13. My Requests.
+14. Notifications.
+15. Live Chat.
+16. Settings.
+17. Arabic Language Layout.
+
+Build reusable components:
+- FLEDX App Bar.
+- Bottom Navigation.
+- Drawer.
+- Dashboard Cards.
+- Status Badges.
+- Form Fields.
+- Dropdown Fields.
+- Loading Indicators.
+- Error Dialogs.
+- Confirmation Dialogs.
+- Empty State Cards.
+
+Keep code organized into:
+- models/
+- services/
+- screens/
+- widgets/
+- providers/
+- localization/
+- utils/
+
+Use a central API service. Do not put database logic inside UI widgets.
+
+# PART 19 — TEST DATA
+
+Create clearly marked demo records for testing.
+
+Example rider:
+- Name: Ahmed Khan.
+- Rider ID: FLD-1001.
+- Project: Noon Food.
+- Bike Brand: Honda 150.
+- Bike Owner: FLEDX Delivery Service.
+- Location: Abu Dhabi.
+- Status: APPROVED.
+
+Example bike:
+- Bike ID: BIKE-1001.
+- Brand: Honda 150.
+- Registration: AD 12345.
+- Status: ASSIGNED.
+
+Demo records must be clearly marked as test data and must not be mistaken for real company records.
+
+Never use a hardcoded demo rider as the actual logged-in rider.
+
+# PART 20 — TESTING AND ACCEPTANCE CRITERIA
+
+Do not declare the project complete until these workflows have been tested.
+
+**Test 1: Registration**
+- Rider registers.
+- New row appears in Riders.
+- Status is PENDING.
+- Duplicate Rider ID is blocked.
+
+**Test 2: Approval**
+- Admin logs in.
+- Admin approves rider.
+- Rider status changes to APPROVED.
+- Rider can now log in.
+
+**Test 3: Login security**
+- Wrong PIN is rejected.
+- Pending rider cannot log in.
+- Suspended rider cannot log in.
+- Rider cannot access another RiderID.
+
+**Test 4: Bike assignment**
+- Admin hands over bike.
+- Handover record is saved.
+- Live assignment is created.
+- Rider sees assigned bike.
+
+**Test 5: Bike receiving**
+- Admin receives bike.
+- Receiving history is saved.
+- Old active assignment becomes inactive.
+- Rider no longer sees the old bike.
+
+**Test 6: Documents**
+- Rider uploads Emirates ID.
+- File appears in private Drive folder.
+- Metadata appears in Documents sheet.
+- Admin approves document.
+- Rider sees updated status.
+
+**Test 7: Mulkiya**
+- Rider assigned to bike can view Mulkiya.
+- Unassigned rider cannot view it.
+- After bike receiving, old rider loses access.
+
+**Test 8: Oil change**
+- Rider submits KM.
+- Request appears in Oil_Change sheet.
+- Duplicate pending request is blocked.
+- Admin approves.
+- Invoice is generated.
+- Rider receives notification.
+
+**Test 9: Chat**
+- Rider sends a message.
+- Message is saved.
+- Admin sees message.
+- Admin replies.
+- Rider sees reply.
+- Rider A cannot read Rider B's messages.
+
+**Test 10: Notifications**
+- Admin action creates notification.
+- Correct rider receives notification.
+- Rider can mark it read.
+
+**Test 11: Admin dashboard**
+- Counts match Google Sheets records.
+- Filters and searches work.
+- No hardcoded dashboard statistics.
+
+# PART 21 — BUILD AND DEPLOYMENT
+
+Provide a complete deployment guide.
+
+Step 1:
+Create Google Spreadsheet and run setupFledxSystem().
+
+Step 2:
+Configure ADMIN_EMAIL and other Script Properties.
+
+Step 3:
+Deploy Google Apps Script as a Web App with the appropriate execution and access settings. Explain the security implications and use server-side authentication for all user data.
+
+Step 4:
+Copy the deployed API URL into the Flutter app configuration.
+
+Step 5:
+Configure Google Drive storage.
+
+Step 6:
+Deploy Admin Panel.
+
+Step 7:
+Run backend and mobile tests.
+
+Step 8:
+Build Android APK using Flutter.
+
+Step 9:
+Build iPhone app using macOS, Xcode and the required Apple signing configuration.
+
+# PART 22 — STRICT DELIVERY RULES
+
+Do not:
+- Return only a screenshot.
+- Return only a UI mockup.
+- Use hardcoded rider records in production.
+- Use fake login.
+- Use fake Admin approval.
+- Use buttons that do nothing.
+- Claim Google Sheets is connected when it is not.
+- Claim Drive upload works without testing.
+- Expose private spreadsheet or Drive access.
+- Skip backend code.
+- Skip Admin Panel.
+- Change the FLEDX visual design.
+
+If a service requires credentials, configuration or deployment, clearly explain what I must provide.
+
+If a feature cannot be implemented in the current environment, state that honestly and provide its complete source code and setup steps.
+
+## FINAL WORK ORDER
+
+Build in this order:
+
+PHASE 1: Google Sheets structure and Apps Script backend.
+
+PHASE 2: Rider registration, login and secure sessions.
+
+PHASE 3: Flutter Rider App connected to the backend.
+
+PHASE 4: Admin Web Panel connected to the same backend.
+
+PHASE 5: Bike assignment, receiving and live assignment.
+
+PHASE 6: Documents, Mulkiya and private Drive uploads.
+
+PHASE 7: Oil change workflow and PDF invoices.
+
+PHASE 8: Live Chat and notifications.
+
+PHASE 9: Full testing, bug fixing and deployment.
+
+At the end of each phase:
+- Show files created.
+- Explain what is functional.
+- Explain what is still incomplete.
+- Provide test instructions.
+- Do not proceed by pretending unfinished features are complete.
+
+**FINAL GOAL: A real FLEDX Rider Management System using Google Sheets as its database, with a working Android/iPhone Rider App and a separate Admin Panel, all using the same secure backend.**
